@@ -1,0 +1,984 @@
+{
+ "run": 3,
+ "model": "claude-opus-5-5",
+ "headers": {
+  "inventory::Cust. Facing": {
+   "field": "customer_facing",
+   "confidence": 0.95,
+   "reason": "The header abbreviates 'Customer Facing', and the samples are yes/no-style flag values."
+  },
+  "inventory::Primary Contact": {
+   "field": null,
+   "confidence": 0.6,
+   "reason": "The samples are vendor-side email addresses at vendor domains (billing@, support@, acct@), not the bank's internal owner. No inventory field holds vendor contacts. 'owner' is possible but unlikely, so a person should review."
+  }
+ },
+ "pairs": {
+  "arctic wolf | wolf": {
+   "same": false,
+   "confidence": 0.97,
+   "reason": "Wolf & Company (audit) and Arctic Wolf (MDR security) are unrelated companies."
+  },
+  "nasdaq verafin | verafin": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "Verafin is now branded Nasdaq Verafin after Nasdaq acquired it. Both names are the same BSA/AML vendor."
+  },
+  "larkspur pay | larkspur payments": {
+   "same": true,
+   "confidence": 0.7,
+   "reason": "The names are near-identical and the partner program description is the same, so this is likely a name variant. This vendor is not widely known, so a person should verify the legal entity."
+  },
+  "salesforce | salesforce com": {
+   "same": true,
+   "confidence": 0.97,
+   "reason": "Salesforce, Inc. was formerly salesforce.com, inc. This is a rename of the same entity."
+  },
+  "otis | otis elevator": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "OTIS is the short name for Otis Elevator Company. The elevator maintenance service is the same."
+  },
+  "arctic wolf networks | wolf": {
+   "same": false,
+   "confidence": 0.97,
+   "reason": "Wolf & Company (audit) and Arctic Wolf Networks (cybersecurity) are unrelated companies."
+  },
+  "wolf | wolf pc": {
+   "same": true,
+   "confidence": 0.9,
+   "reason": "'Wolf & Co PC' is an abbreviation of Wolf & Company, P.C., the audit firm."
+  },
+  "amazon web services | aws": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "AWS is the standard acronym for Amazon Web Services. The different GL labels reflect coding differences, not different vendors."
+  },
+  "abm | abm industries": {
+   "same": true,
+   "confidence": 0.9,
+   "reason": "ABM is the common name for ABM Industries, a janitorial and facilities services company. The occupancy GL code is consistent with that service."
+  },
+  "jack henry associates | jha": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "JHA is the acronym for Jack Henry & Associates. This is the same core processing vendor."
+  },
+  "bclp | bryan cave leighton paisner": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "BCLP is the standard acronym for the law firm Bryan Cave Leighton Paisner."
+  },
+  "verizon | verizon wireless": {
+   "same": true,
+   "confidence": 0.7,
+   "reason": "Verizon Wireless is a Verizon subsidiary, and Verizon is the parent brand commonly used for it. The legal entities may differ (Cellco Partnership), so confirm whether to keep separate records."
+  },
+  "verizon business | verizon wireless": {
+   "same": false,
+   "confidence": 0.55,
+   "reason": "Verizon Wireless and Verizon Business are separate sibling business units with different legal entities, though both sit under Verizon. Review whether to consolidate them at the parent level."
+  },
+  "adp | automatic data processing": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "ADP is the acronym for Automatic Data Processing. Both payroll and benefits administration are ADP services."
+  },
+  "visa | visa u s a": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "Visa U.S.A. Inc. is the legal entity behind the Visa brand; both are listed for card network membership.",
+   "via": "alias list"
+  },
+  "early warning services | zelle": {
+   "same": true,
+   "confidence": 0.9,
+   "reason": "Zelle is operated by Early Warning Services, and the entry names it explicitly.",
+   "via": "alias list"
+  },
+  "galileo | galileo financial technologies": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "Galileo is the short name for Galileo Financial Technologies; both have the same partner card processor context.",
+   "via": "alias list"
+  },
+  "verizon | verizon business": {
+   "same": true,
+   "confidence": 0.85,
+   "reason": "Verizon Business and Verizon Wireless are Verizon business units that operate under the Verizon brand.",
+   "via": "alias list"
+  },
+  "mastercard | mastercard international": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "Mastercard International is Mastercard's legal entity for card network fees.",
+   "via": "alias list"
+  },
+  "arctic wolf | arctic wolf networks": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "Arctic Wolf Networks is the legal name of Arctic Wolf (MDR).",
+   "via": "alias list"
+  },
+  "brightwell card | brightwell cards": {
+   "same": true,
+   "confidence": 0.75,
+   "reason": "The names nearly match (Brightwell Card Co vs Brightwell Cards), and one is a prepaid card BaaS program. This is not a widely known company, so it should be verified.",
+   "via": "alias list"
+  },
+  "lumen | lumen technologies": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "Lumen is the short name for Lumen Technologies.",
+   "via": "alias list"
+  },
+  "finastra | finastra usa": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "Finastra USA Corp is the US legal entity of Finastra; the loan system matches the loan expense coding.",
+   "via": "alias list"
+  },
+  "bloomberg | bloomberg finance": {
+   "same": true,
+   "confidence": 0.9,
+   "reason": "Bloomberg Finance LP is the legal entity that bills for the Bloomberg Terminal.",
+   "via": "alias list"
+  },
+  "q2 | q2 software": {
+   "same": true,
+   "confidence": 0.9,
+   "reason": "Q2 is the short name for Q2 Software; the digital banking platform is coded as data processing.",
+   "via": "alias list"
+  },
+  "experian | experian information solutions": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "Experian Information Solutions is Experian's US legal entity for credit reports.",
+   "via": "alias list"
+  },
+  "lexisnexis risk | lexisnexis risk solutions": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "LEXISNEXIS RISK is a truncated form of LexisNexis Risk Solutions.",
+   "via": "alias list"
+  },
+  "federal reserve bank of new york | frb new york": {
+   "same": true,
+   "confidence": 0.95,
+   "reason": "FRB New York is the abbreviation of Federal Reserve Bank of New York.",
+   "via": "alias list"
+  },
+  "transworld systems | tsi": {
+   "same": true,
+   "confidence": 0.85,
+   "reason": "Transworld Systems Inc. is commonly called TSI, and both entries relate to collections.",
+   "via": "alias list"
+  },
+  "clearing house | tch payments": {
+   "same": true,
+   "confidence": 0.85,
+   "reason": "The Clearing House Payments Company is the legal entity of The Clearing House, which operates RTP.",
+   "via": "alias list"
+  },
+  "harland clarke | vericast": {
+   "same": true,
+   "confidence": 0.8,
+   "reason": "Harland Clarke rebranded as Vericast; both entries are for check printing.",
+   "via": "alias list"
+  },
+  "black knight | ice mortgage technology": {
+   "same": true,
+   "confidence": 0.55,
+   "reason": "ICE acquired Black Knight, and its servicing system now sits under ICE Mortgage Technology. Both entries are for the mortgage servicing system, but the bank may hold separate contracts, so this needs review.",
+   "via": "alias list"
+  },
+  "poland spring | readyrefresh": {
+   "same": true,
+   "confidence": 0.45,
+   "reason": "ReadyRefresh is the delivery service of BlueTriton (now Primo Brands), which owns Poland Spring. Both entries are for water service, but ReadyRefresh is a service and Poland Spring a product brand, so this is uncertain.",
+   "via": "alias list"
+  }
+ },
+ "classifications": {
+  "w b mason": {
+   "category": "office_supplies",
+   "confidence": 0.95,
+   "reason": "W.B. Mason is an office supply distributor, and the description says supplies."
+  },
+  "visa": {
+   "category": "card_processing",
+   "confidence": 0.85,
+   "reason": "Visa network membership supports the bank's card issuing."
+  },
+  "klaviyo": {
+   "category": "marketing",
+   "confidence": 0.9,
+   "reason": "Klaviyo is an email marketing platform used here for customer campaigns."
+  },
+  "ncr voyix": {
+   "category": "digital_banking",
+   "confidence": 0.9,
+   "reason": "D3 is an online and mobile banking platform, now under NCR Voyix's former digital banking unit."
+  },
+  "dropbox sign": {
+   "category": "software",
+   "confidence": 0.85,
+   "reason": "Dropbox Sign (formerly HelloSign) is e-signature business software."
+  },
+  "early warning services": {
+   "category": "payments",
+   "confidence": 0.55,
+   "reason": "Description is blank. Early Warning operates Zelle (payments) but also sells account verification and fraud services, so review is needed."
+  },
+  "atlassian": {
+   "category": "software",
+   "confidence": 0.95,
+   "reason": "Jira and Confluence are business collaboration software."
+  },
+  "fiserv": {
+   "category": "card_processing",
+   "confidence": 0.9,
+   "reason": "Debit card processing and network services."
+  },
+  "ice mortgage technology": {
+   "category": "lending",
+   "confidence": 0.9,
+   "reason": "Mortgage servicing system, i.e. loan servicing."
+  },
+  "bryan cave leighton paisner": {
+   "category": "professional_services",
+   "confidence": 0.95,
+   "reason": "Law firm acting as regulatory counsel."
+  },
+  "ncino": {
+   "category": "lending",
+   "confidence": 0.9,
+   "reason": "nCino is a commercial loan origination and workflow platform."
+  },
+  "teslar software": {
+   "category": "lending",
+   "confidence": 0.75,
+   "reason": "Teslar provides loan pipeline and credit workflow software for banks."
+  },
+  "marsh mclennan agency": {
+   "category": "insurance",
+   "confidence": 0.9,
+   "reason": "Insurance broker of record."
+  },
+  "readyrefresh": {
+   "category": "office_supplies",
+   "confidence": 0.6,
+   "reason": "Bottled water delivery service; this could also be treated as facilities."
+  },
+  "box": {
+   "category": "software",
+   "confidence": 0.7,
+   "reason": "Box is a SaaS file sharing tool; this could also be treated as cloud hosting."
+  },
+  "galileo": {
+   "category": "card_processing",
+   "confidence": 0.65,
+   "reason": "Galileo is an issuer processor for partner card programs; the fintech_partner category is also plausible."
+  },
+  "verizon": {
+   "category": "telecom_network",
+   "confidence": 0.95,
+   "reason": "Phone and circuits."
+  },
+  "finxact": {
+   "category": "core_processing",
+   "confidence": 0.9,
+   "reason": "Finxact is a cloud core banking platform being piloted as the next-gen core."
+  },
+  "okta": {
+   "category": "cybersecurity",
+   "confidence": 0.75,
+   "reason": "Okta provides identity and SSO security; this could also be treated as business software."
+  },
+  "deluxe": {
+   "category": "print_mail",
+   "confidence": 0.7,
+   "reason": "Deluxe provides check and statement printing."
+  },
+  "mastercard": {
+   "category": "card_processing",
+   "confidence": 0.85,
+   "reason": "Card network fees for card issuing."
+  },
+  "arctic wolf": {
+   "category": "cybersecurity",
+   "confidence": 0.95,
+   "reason": "Managed detection and response (MDR) security service."
+  },
+  "complyadvantage": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.95,
+   "reason": "Sanctions and adverse media screening."
+  },
+  "treasury prime": {
+   "category": "fintech_partner",
+   "confidence": 0.9,
+   "reason": "Banking-as-a-service API middleware for partner programs."
+  },
+  "coalfire": {
+   "category": "cybersecurity",
+   "confidence": 0.75,
+   "reason": "Penetration testing; this could also be treated as professional services."
+  },
+  "nasdaq verafin": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.85,
+   "reason": "Description is blank, but Verafin is widely known for AML and fraud detection software."
+  },
+  "palo alto networks": {
+   "category": "cybersecurity",
+   "confidence": 0.85,
+   "reason": "Firewalls; this could also be treated as telecom and network."
+  },
+  "crowe": {
+   "category": "professional_services",
+   "confidence": 0.95,
+   "reason": "Outsourced internal audit from an accounting firm."
+  },
+  "kore ai": {
+   "category": "digital_banking",
+   "confidence": 0.5,
+   "reason": "Customer-facing chatbot on the website and app; this could also be treated as business software."
+  },
+  "rapid7": {
+   "category": "cybersecurity",
+   "confidence": 0.95,
+   "reason": "Vulnerability scanning."
+  },
+  "gusto": {
+   "category": "hr_payroll",
+   "confidence": 0.95,
+   "reason": "Payroll provider."
+  },
+  "smartsheet": {
+   "category": "software",
+   "confidence": 0.95,
+   "reason": "Project tracking software."
+  },
+  "larkspur pay": {
+   "category": "fintech_partner",
+   "confidence": 0.8,
+   "reason": "The description says partner program with FBO accounts for payouts. The company itself is not widely known."
+  },
+  "workday": {
+   "category": "hr_payroll",
+   "confidence": 0.9,
+   "reason": "Workday is used here as the HR system."
+  },
+  "cintas": {
+   "category": "facilities",
+   "confidence": 0.6,
+   "reason": "Uniform and first aid services; this could also be treated as office supplies."
+  },
+  "bloomberg finance": {
+   "category": "data_analytics",
+   "confidence": 0.6,
+   "reason": "Description is blank. Bloomberg Finance LP likely provides market data terminals."
+  },
+  "harland clarke": {
+   "category": "print_mail",
+   "confidence": 0.6,
+   "reason": "Check printing; this could also fall under ATM, check and branch tech."
+  },
+  "verizon business": {
+   "category": "telecom_network",
+   "confidence": 0.9,
+   "reason": "Verizon Business is a telecom and network provider."
+  },
+  "brightwell card": {
+   "category": "card_processing",
+   "confidence": 0.3,
+   "reason": "Unknown vendor with a blank description; the name suggests card services. It may or may not be Brightwell Payments. Needs review."
+  },
+  "kasasa": {
+   "category": "marketing",
+   "confidence": 0.45,
+   "reason": "Kasasa provides a branded rewards checking product with marketing support. This category is uncertain."
+  },
+  "lithic": {
+   "category": "card_processing",
+   "confidence": 0.65,
+   "reason": "Lithic is a card issuing processor. The bank buys virtual card issuing, though the 'for partners' wording means it may sit under the fintech partner program."
+  },
+  "salesforce": {
+   "category": "software",
+   "confidence": 0.9,
+   "reason": "Salesforce CRM is general business software."
+  },
+  "otis elevator": {
+   "category": "facilities",
+   "confidence": 0.95,
+   "reason": "Elevator maintenance is building maintenance."
+  },
+  "transunion": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.8,
+   "reason": "The description says fraud scores, which is a fraud service rather than credit data."
+  },
+  "abm industries": {
+   "category": "facilities",
+   "confidence": 0.95,
+   "reason": "Janitorial services for headquarters."
+  },
+  "travelers": {
+   "category": "insurance",
+   "confidence": 0.95,
+   "reason": "A financial institution bond is an insurance product; Travelers is an insurer."
+  },
+  "iron mountain": {
+   "category": "office_supplies",
+   "confidence": 0.55,
+   "reason": "Shredding and records storage are office services. Facilities is a possible alternative."
+  },
+  "adp": {
+   "category": "hr_payroll",
+   "confidence": 0.95,
+   "reason": "ADP provides payroll."
+  },
+  "cushman wakefield": {
+   "category": "facilities",
+   "confidence": 0.9,
+   "reason": "Cushman & Wakefield provides property management."
+  },
+  "visa u s a": {
+   "category": "card_processing",
+   "confidence": 0.8,
+   "reason": "Visa card network membership supports card issuing and processing."
+  },
+  "zelle": {
+   "category": "payments",
+   "confidence": 0.9,
+   "reason": "Zelle is a P2P payments network run by Early Warning Services."
+  },
+  "moritt hock hamroff": {
+   "category": "professional_services",
+   "confidence": 0.95,
+   "reason": "Outside legal counsel."
+  },
+  "sterling check": {
+   "category": "hr_payroll",
+   "confidence": 0.75,
+   "reason": "Employee background checks are an HR service. They are not customer KYC."
+  },
+  "lumen": {
+   "category": "telecom_network",
+   "confidence": 0.8,
+   "reason": "The description is blank. Lumen (formerly CenturyLink) is widely known as a telecom and network provider."
+  },
+  "staples": {
+   "category": "office_supplies",
+   "confidence": 0.95,
+   "reason": "Staples supplies office products."
+  },
+  "abrigo": {
+   "category": "data_analytics",
+   "confidence": 0.55,
+   "reason": "Abrigo is used here for CECL and ALM modeling, which is analytics. It could also be treated as business software."
+  },
+  "plaid": {
+   "category": "digital_banking",
+   "confidence": 0.45,
+   "reason": "Plaid account linking supports customer-facing digital banking. Payments is a possible alternative, so this needs review."
+  },
+  "ncr atleos": {
+   "category": "atm_branch_tech",
+   "confidence": 0.95,
+   "reason": "NCR Atleos provides ATM fleet services."
+  },
+  "five9": {
+   "category": "telecom_network",
+   "confidence": 0.6,
+   "reason": "Five9 provides contact center phone service. It is cloud software, so business software is an alternative."
+  },
+  "docusign": {
+   "category": "software",
+   "confidence": 0.85,
+   "reason": "DocuSign e-signature is business software."
+  },
+  "treliant": {
+   "category": "professional_services",
+   "confidence": 0.9,
+   "reason": "Treliant is doing consulting work on a BSA lookback."
+  },
+  "brinks": {
+   "category": "courier_armored",
+   "confidence": 0.8,
+   "reason": "The description is blank. Brink's is widely known for armored car and cash logistics."
+  },
+  "larkspur payments": {
+   "category": "fintech_partner",
+   "confidence": 0.85,
+   "reason": "The description is a partner program using FBO accounts for payouts on the bank's charter."
+  },
+  "galileo financial technologies": {
+   "category": "card_processing",
+   "confidence": 0.6,
+   "reason": "Galileo is a card processor for partner programs. It could be viewed as fintech partner middleware."
+  },
+  "microsoft": {
+   "category": "software",
+   "confidence": 0.95,
+   "reason": "Microsoft 365 licenses are business software."
+  },
+  "bottomline technologies": {
+   "category": "payments",
+   "confidence": 0.85,
+   "reason": "The bank uses Bottomline for ACH origination for business clients."
+  },
+  "baker hill": {
+   "category": "lending",
+   "confidence": 0.9,
+   "reason": "Baker Hill is a small business lending platform."
+  },
+  "glia": {
+   "category": "digital_banking",
+   "confidence": 0.5,
+   "reason": "Glia provides digital customer service (chat and video) within digital channels. It could also be business software."
+  },
+  "arctic wolf networks": {
+   "category": "cybersecurity",
+   "confidence": 0.85,
+   "reason": "The description is blank. Arctic Wolf is widely known for managed detection and response security services."
+  },
+  "vericast": {
+   "category": "print_mail",
+   "confidence": 0.55,
+   "reason": "Check printing is a printing service. ATM, check and branch tech is a possible alternative."
+  },
+  "s p global": {
+   "category": "data_analytics",
+   "confidence": 0.85,
+   "reason": "S&P Global supplies peer bank data."
+  },
+  "unit21": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.95,
+   "reason": "Unit21 provides transaction monitoring and case management for AML and fraud."
+  },
+  "equifax": {
+   "category": "lending",
+   "confidence": 0.5,
+   "reason": "Equifax credit data is likely used for underwriting, but the use is not stated. Data and analytics is possible."
+  },
+  "broadridge": {
+   "category": "print_mail",
+   "confidence": 0.9,
+   "reason": "Broadridge prints and mails notices."
+  },
+  "brightwell cards": {
+   "category": "fintech_partner",
+   "confidence": 0.9,
+   "reason": "The description is a BaaS prepaid card program."
+  },
+  "northpine money": {
+   "category": "fintech_partner",
+   "confidence": 0.85,
+   "reason": "The description is embedded deposit accounts offered by a fintech on the bank's charter."
+  },
+  "q2 software": {
+   "category": "digital_banking",
+   "confidence": 0.95,
+   "reason": "Q2 provides online and mobile banking."
+  },
+  "experian": {
+   "category": "lending",
+   "confidence": 0.75,
+   "reason": "Credit reports are used for loan underwriting."
+  },
+  "comcast business": {
+   "category": "telecom_network",
+   "confidence": 0.95,
+   "reason": "Comcast Business provides branch internet."
+  },
+  "tch payments": {
+   "category": "payments",
+   "confidence": 0.8,
+   "reason": "The description is blank. The Clearing House Payments Company runs RTP, CHIPS and EPN ACH."
+  },
+  "paychex": {
+   "category": "hr_payroll",
+   "confidence": 0.95,
+   "reason": "Paychex provides 401k administration, a benefits service."
+  },
+  "zoom": {
+   "category": "software",
+   "confidence": 0.8,
+   "reason": "Zoom video meetings is collaboration software. It could arguably be telecom."
+  },
+  "cobalt lane finance": {
+   "category": "fintech_partner",
+   "confidence": 0.5,
+   "reason": "The vendor is unknown. 'Lending program' suggests a fintech running consumer loans on the bank's charter, but it could simply be lending."
+  },
+  "amazon web services": {
+   "category": "cloud_hosting",
+   "confidence": 0.97,
+   "reason": "AWS provides hosting."
+  },
+  "mercury courier": {
+   "category": "courier_armored",
+   "confidence": 0.95,
+   "reason": "Inter-branch courier service."
+  },
+  "snowflake": {
+   "category": "data_analytics",
+   "confidence": 0.8,
+   "reason": "Snowflake is a cloud data platform used for analytics. It could also be considered cloud hosting."
+  },
+  "transworld systems": {
+   "category": "collections",
+   "confidence": 0.95,
+   "reason": "Transworld Systems is a collections agency, and the description is collections calls."
+  },
+  "harbor rails": {
+   "category": "payments",
+   "confidence": 0.55,
+   "reason": "The vendor is unknown. Cross-border payouts are a payments service, though it could be a fintech partner program."
+  },
+  "lumen technologies": {
+   "category": "telecom_network",
+   "confidence": 0.95,
+   "reason": "Lumen provides MPLS network circuits."
+  },
+  "diebold nixdorf": {
+   "category": "atm_branch_tech",
+   "confidence": 0.95,
+   "reason": "Diebold Nixdorf teller cash recyclers are branch technology."
+  },
+  "finastra": {
+   "category": "lending",
+   "confidence": 0.92,
+   "reason": "The description is a commercial loan origination system."
+  },
+  "loomis": {
+   "category": "courier_armored",
+   "confidence": 0.95,
+   "reason": "Loomis provides armored cash-in-transit service."
+  },
+  "knowbe4": {
+   "category": "cybersecurity",
+   "confidence": 0.9,
+   "reason": "KnowBe4 provides phishing and security awareness training."
+  },
+  "moodys analytics": {
+   "category": "data_analytics",
+   "confidence": 0.65,
+   "reason": "Moody's Analytics credit risk models are a risk analytics service. Lending is a possible alternative."
+  },
+  "allied universal": {
+   "category": "facilities",
+   "confidence": 0.6,
+   "reason": "Physical security guards at branches. No dedicated physical-security category exists, so facilities is the closest fit."
+  },
+  "hummingbird": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.92,
+   "reason": "Hummingbird is an AML case management and SAR filing tool."
+  },
+  "jack henry associates": {
+   "category": "core_processing",
+   "confidence": 0.97,
+   "reason": "SilverLake is Jack Henry's core banking platform."
+  },
+  "zendesk": {
+   "category": "software",
+   "confidence": 0.85,
+   "reason": "Zendesk is customer support ticketing software."
+  },
+  "lexisnexis risk solutions": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.93,
+   "reason": "Bridger Insight is used for OFAC and sanctions screening."
+  },
+  "plante moran": {
+   "category": "professional_services",
+   "confidence": 0.93,
+   "reason": "Plante Moran is an accounting firm, engaged here for IT audit."
+  },
+  "hearsay systems": {
+   "category": "marketing",
+   "confidence": 0.55,
+   "reason": "Hearsay provides compliant social media posting for advisors and bankers. It is marketing-oriented but could be classed as software."
+  },
+  "synctera": {
+   "category": "fintech_partner",
+   "confidence": 0.9,
+   "reason": "Synctera is BaaS middleware for program managers."
+  },
+  "workiva": {
+   "category": "software",
+   "confidence": 0.75,
+   "reason": "Workiva is reporting and filing software."
+  },
+  "cisco meraki": {
+   "category": "telecom_network",
+   "confidence": 0.9,
+   "reason": "Meraki provides branch Wi-Fi and SD-WAN networking."
+  },
+  "mower": {
+   "category": "marketing",
+   "confidence": 0.9,
+   "reason": "The description is a brand agency."
+  },
+  "verafin": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.95,
+   "reason": "Verafin provides BSA/AML and fraud monitoring."
+  },
+  "temenos": {
+   "category": "core_processing",
+   "confidence": 0.45,
+   "reason": "Temenos is mainly known for core banking but also sells digital banking. The description is uninformative, so check the contract."
+  },
+  "otis": {
+   "category": "facilities",
+   "confidence": 0.95,
+   "reason": "Elevator maintenance."
+  },
+  "slack": {
+   "category": "software",
+   "confidence": 0.9,
+   "reason": "Slack is internal chat software."
+  },
+  "marqeta": {
+   "category": "card_processing",
+   "confidence": 0.93,
+   "reason": "Marqeta is a card issuer processor."
+  },
+  "google cloud": {
+   "category": "cloud_hosting",
+   "confidence": 0.65,
+   "reason": "Google Cloud hosting for a data warehouse. Data analytics is also plausible."
+  },
+  "poland spring": {
+   "category": "office_supplies",
+   "confidence": 0.7,
+   "reason": "Office water delivery service."
+  },
+  "wolf": {
+   "category": "professional_services",
+   "confidence": 0.93,
+   "reason": "Wolf & Company is an accounting firm providing external audit."
+  },
+  "salesforce com": {
+   "category": "software",
+   "confidence": 0.9,
+   "reason": "Salesforce provides CRM software."
+  },
+  "wolf pc": {
+   "category": "professional_services",
+   "confidence": 0.75,
+   "reason": "Wolf & Co PC is likely the same accounting and audit firm. The description is blank."
+  },
+  "bloomberg": {
+   "category": "data_analytics",
+   "confidence": 0.7,
+   "reason": "The Bloomberg Terminal is a market data service."
+  },
+  "chubb": {
+   "category": "insurance",
+   "confidence": 0.95,
+   "reason": "Chubb provides the D&O and cyber insurance policies."
+  },
+  "qualtrics": {
+   "category": "software",
+   "confidence": 0.6,
+   "reason": "Qualtrics is survey software. It could also be classed as marketing or analytics."
+  },
+  "black knight": {
+   "category": "lending",
+   "confidence": 0.9,
+   "reason": "Black Knight provides a mortgage servicing system (MSP)."
+  },
+  "alloy": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.93,
+   "reason": "Alloy provides identity verification and onboarding decisioning."
+  },
+  "federal reserve bank of new york": {
+   "category": "payments",
+   "confidence": 0.93,
+   "reason": "FedLine is the Federal Reserve's access channel for Fedwire, FedACH and other payment services."
+  },
+  "guidehouse": {
+   "category": "professional_services",
+   "confidence": 0.78,
+   "reason": "Guidehouse is a consulting firm. A lookback review is typically a BSA/AML consulting engagement, but the bank is buying consulting."
+  },
+  "crowdstrike": {
+   "category": "cybersecurity",
+   "confidence": 0.97,
+   "reason": "CrowdStrike endpoint detection and response is a cybersecurity product."
+  },
+  "velocity portfolio": {
+   "category": "collections",
+   "confidence": 0.88,
+   "reason": "Velocity Portfolio Group buys and recovers charged-off consumer debt."
+  },
+  "socure": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.95,
+   "reason": "Socure provides identity verification and fraud prevention."
+  },
+  "fis": {
+   "category": "payments",
+   "confidence": 0.9,
+   "reason": "The description says wire transfer platform."
+  },
+  "ncontracts": {
+   "category": "software",
+   "confidence": 0.82,
+   "reason": "Ncontracts sells vendor and risk management software, which is business software for the bank."
+  },
+  "alkami technology": {
+   "category": "digital_banking",
+   "confidence": 0.9,
+   "reason": "Alkami's platform is online and mobile banking."
+  },
+  "clearing house": {
+   "category": "payments",
+   "confidence": 0.95,
+   "reason": "RTP is The Clearing House's real-time payments network."
+  },
+  "aws": {
+   "category": "cloud_hosting",
+   "confidence": 0.9,
+   "reason": "Amazon Web Services is cloud infrastructure, despite the software GL coding."
+  },
+  "doordash": {
+   "category": "office_supplies",
+   "confidence": 0.45,
+   "reason": "DoorDash is likely office meals or deliveries coded to supplies. This is not a clear fit with any category."
+  },
+  "fivetran": {
+   "category": "data_analytics",
+   "confidence": 0.8,
+   "reason": "Fivetran is a data integration and pipeline tool for analytics."
+  },
+  "lexisnexis risk": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.8,
+   "reason": "LexisNexis Risk Solutions is widely used for identity verification, AML screening and fraud."
+  },
+  "lob": {
+   "category": "print_mail",
+   "confidence": 0.9,
+   "reason": "Lob provides API-driven printing and mail, matching the printing and postage GL."
+  },
+  "finastra usa": {
+   "category": "lending",
+   "confidence": 0.8,
+   "reason": "Finastra lending software (e.g., LaserPro, Loan IQ) fits the loan expense GL."
+  },
+  "abm": {
+   "category": "facilities",
+   "confidence": 0.9,
+   "reason": "ABM provides janitorial and facility services, matching the occupancy GL."
+  },
+  "mx technologies": {
+   "category": "digital_banking",
+   "confidence": 0.5,
+   "reason": "MX provides account aggregation, PFM and data connectivity, usually inside digital banking. It could also be classed as data and analytics."
+  },
+  "mastercard international": {
+   "category": "card_processing",
+   "confidence": 0.9,
+   "reason": "Mastercard network fees match the card program expense GL."
+  },
+  "jha": {
+   "category": "core_processing",
+   "confidence": 0.75,
+   "reason": "Jack Henry is a core processor, and the GL is data processing. The bank could be buying other Jack Henry products."
+  },
+  "calendly": {
+   "category": "software",
+   "confidence": 0.9,
+   "reason": "Calendly is scheduling software."
+  },
+  "sardine": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.9,
+   "reason": "Sardine is a fraud prevention and compliance platform."
+  },
+  "bclp": {
+   "category": "professional_services",
+   "confidence": 0.85,
+   "reason": "BCLP is the law firm Bryan Cave Leighton Paisner, and the GL is professional fees."
+  },
+  "middesk": {
+   "category": "kyc_aml_fraud",
+   "confidence": 0.88,
+   "reason": "Middesk provides business identity verification (KYB)."
+  },
+  "mailchimp": {
+   "category": "marketing",
+   "confidence": 0.85,
+   "reason": "Mailchimp is email marketing, matching the marketing GL."
+  },
+  "tsi": {
+   "category": "collections",
+   "confidence": 0.8,
+   "reason": "TSI is likely Transworld Systems Inc, a collection agency, given the collection expense GL. The acronym is not certain."
+  },
+  "cloudflare": {
+   "category": "cybersecurity",
+   "confidence": 0.65,
+   "reason": "Cloudflare provides WAF, DDoS protection and CDN. Security is the most likely use, but it could also be hosting or network."
+  },
+  "verizon wireless": {
+   "category": "telecom_network",
+   "confidence": 0.95,
+   "reason": "Verizon Wireless is a mobile carrier, matching the telephone GL."
+  },
+  "q2": {
+   "category": "digital_banking",
+   "confidence": 0.85,
+   "reason": "Q2 is a digital banking platform."
+  },
+  "automatic data processing": {
+   "category": "hr_payroll",
+   "confidence": 0.95,
+   "reason": "ADP provides payroll and benefits administration."
+  },
+  "twilio": {
+   "category": "telecom_network",
+   "confidence": 0.7,
+   "reason": "Twilio provides SMS and voice communications APIs, coded to telephone. It could also be classed as software."
+  },
+  "experian information solutions": {
+   "category": "lending",
+   "confidence": 0.6,
+   "reason": "Experian credit reports are coded to loan expense, which suggests underwriting. It could also be KYC or data."
+  },
+  "hootsuite": {
+   "category": "marketing",
+   "confidence": 0.8,
+   "reason": "Hootsuite is social media management for marketing."
+  },
+  "frb new york": {
+   "category": "payments",
+   "confidence": 0.85,
+   "reason": "FRB New York fees are likely FedLine, Fedwire or ACH services."
+  },
+  "datadog": {
+   "category": "software",
+   "confidence": 0.6,
+   "reason": "Datadog is infrastructure monitoring software. It could also be classed as cloud and hosting."
+  },
+  "ironclad": {
+   "category": "software",
+   "confidence": 0.9,
+   "reason": "Ironclad is contract lifecycle management software."
+  },
+  "uber": {
+   "category": "office_supplies",
+   "confidence": 0.4,
+   "reason": "Uber is likely rides or delivery coded to supplies. No category fits well."
+  }
+ }
+}
