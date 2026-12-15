@@ -82,7 +82,7 @@ export function run({ inventoryText, apText = "", asOf, recorded = {}, useClaude
     v.category = c.category; v.category_how = c.how; v.category_reason = c.reason; v.category_disagree = c.disagree;
     v.category_label = c.category ? CATEGORIES[c.category].label : "";
     const t = assignTier(v, policy);
-    Object.assign(v, { tier: t.tier, tier_reasons: t.reasons, disagreement: t.disagreement, npi_effective: t.npi_effective, customer_effective: t.customer_effective });
+    Object.assign(v, { tier: t.tier, tier_reasons: t.reasons, tier_reason: t.reason, disagreement: t.disagreement, npi_effective: t.npi_effective, customer_effective: t.customer_effective });
     v.next_review_due = v.last_review ? addMonths(v.last_review, policy.cadence_months[v.tier]) : asOf;
     v.questionnaires = [...policy.questionnaires[v.tier], ...(v.category === "fintech_partner" ? policy.fintech_extra : [])];
     v.source = source;
@@ -95,7 +95,7 @@ export function run({ inventoryText, apText = "", asOf, recorded = {}, useClaude
     soc_report_date: null, last_review: null, critical_flag: null, npi_access: null, customer_facing: null, notes: "",
   }, "ap_only"));
   // Small one-off payees (under $10K, low-risk type) are listed but not added to the inventory.
-  const addShadow = shadowVendors.filter(s => s.paid_12m >= 10000 || s.tier === "critical" || s.tier === "high");
+  const addShadow = shadowVendors.filter(s => s.paid_12m >= 10000 || (s.category && (s.tier === "critical" || s.tier === "high")));
   const all = [...vendors, ...addShadow].sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || a.vendor_name.localeCompare(b.vendor_name));
   all.forEach((v, i) => { v.vendor_id = "V" + String(i + 1).padStart(4, "0"); });
 

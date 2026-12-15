@@ -1,7 +1,7 @@
 import { CATEGORIES, TIERS } from "./taxonomy.js";
 
-// Criticality tiers, following the 2023 Interagency Guidance on Third-Party
-// Relationships: more oversight for relationships that support critical
+// Criticality tiers, following my reading of the 2023 Interagency Guidance on
+// Third-Party Relationships (it sets no tiers itself): more oversight for relationships that support critical
 // activities, touch customer information, or reach customers directly.
 // The bank's own policy can change every threshold here (see workspace.yaml).
 export const POLICY = {
@@ -31,22 +31,23 @@ const higher = (a, b) => (rank(a) <= rank(b) ? a : b);
 export function assignTier(v, policy = POLICY) {
   const cat = v.category ? CATEGORIES[v.category] : null;
   const reasons = [];
-  let tier = "low";
-  if (cat) { tier = cat.base; reasons.push(`${cat.label} starts at ${tier}`); }
-  else reasons.push("category unknown");
+  let tier = "low", deciding = null;
+  const raise = (to, why) => { if (rank(to) < rank(tier)) { tier = to; deciding = why; } reasons.push(why); };
+  if (cat) { tier = cat.base; deciding = `${cat.label} starts at ${tier}`; reasons.push(deciding); }
+  else { tier = "high"; deciding = "service unknown, held at high until classified"; reasons.push(deciding); }
   const npi = v.npi_access ?? (cat ? cat.npi : null);
   const cust = v.customer_facing ?? (cat ? cat.customer : null);
-  if (npi && cust) { tier = higher(tier, "critical"); reasons.push("handles customer data and faces customers"); }
-  else if (npi) { tier = higher(tier, "high"); reasons.push(v.npi_access === true ? "file says it handles customer data" : "this kind of vendor usually handles customer data"); }
+  if (npi && cust) raise("high", "handles customer data and faces customers");
+  else if (npi) raise("high", v.npi_access === true ? "file says it handles customer data" : "this kind of vendor usually handles customer data");
   const spend = Math.max(v.annual_spend ?? 0, v.paid_12m ?? 0);
-  if (spend >= policy.high_spend) { tier = higher(tier, "high"); reasons.push(`spend $${(spend / 1000).toFixed(0)}K is over the $${policy.high_spend / 1000}K line`); }
-  else if (spend >= policy.moderate_spend) { tier = higher(tier, "moderate"); reasons.push(`spend $${(spend / 1000).toFixed(0)}K is over the $${policy.moderate_spend / 1000}K line`); }
+  if (spend >= policy.high_spend) raise("high", `spend $${(spend / 1000).toFixed(0)}K is over the $${policy.high_spend / 1000}K line`);
+  else if (spend >= policy.moderate_spend) raise("moderate", `spend $${(spend / 1000).toFixed(0)}K is over the $${policy.moderate_spend / 1000}K line`);
   let disagreement = null;
   if (v.critical_flag === true && tier !== "critical") {
     disagreement = `old file marks it critical; rules say ${tier}. Kept critical until the owner confirms.`;
-    tier = "critical"; reasons.push("marked critical in the old file");
+    tier = "critical"; deciding = "marked critical in the old file"; reasons.push(deciding);
   } else if (v.critical_flag === false && tier === "critical") {
     disagreement = "old file marks it not critical; rules say critical. Confirm with the owner.";
   }
-  return { tier, reasons, disagreement, npi_effective: npi, customer_effective: cust };
+  return { tier, reasons, reason: deciding, disagreement, npi_effective: npi, customer_effective: cust };
 }

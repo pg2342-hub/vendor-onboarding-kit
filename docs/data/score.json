@@ -30,7 +30,7 @@
    "ADP",
    "Federal Reserve Bank of New York"
   ],
-  "categories_right": 59,
+  "categories_right": 61,
   "categories_total": 139,
   "unclassified": 70,
   "category_errors": [
@@ -45,19 +45,9 @@
     "want": "data_analytics"
    },
    {
-    "vendor": "Chubb",
-    "got": "cybersecurity",
-    "want": "insurance"
-   },
-   {
     "vendor": "Treliant",
     "got": "kyc_aml_fraud",
     "want": "professional_services"
-   },
-   {
-    "vendor": "MARSH MCLENNAN AGENCY",
-    "got": "marketing",
-    "want": "insurance"
    },
    {
     "vendor": "Teslar Software",
@@ -88,12 +78,12 @@
   "retire_found": 6,
   "retire_seeded": 6,
   "vendors_total": 139,
-  "blocking": 58,
+  "blocking": 108,
   "tiers": {
-   "critical": 42,
-   "high": 30,
-   "moderate": 51,
-   "low": 16
+   "critical": 33,
+   "high": 79,
+   "moderate": 21,
+   "low": 6
   }
  },
  "with_claude": {
@@ -123,12 +113,12 @@
   "retire_found": 6,
   "retire_seeded": 6,
   "vendors_total": 125,
-  "blocking": 36,
+  "blocking": 40,
   "tiers": {
-   "critical": 46,
-   "high": 25,
-   "moderate": 45,
-   "low": 9
+   "critical": 31,
+   "high": 43,
+   "moderate": 43,
+   "low": 8
   }
  }
 }

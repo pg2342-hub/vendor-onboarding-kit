@@ -7,7 +7,7 @@ export function vendorGaps(v, asOf, policy = POLICY) {
   const add = (code, severity, detail) => g.push({ vendor: v.vendor_name, tier: v.tier, code, severity, detail });
   const top = v.tier === "critical" || v.tier === "high";
   if (!v.owner) add("no_owner", top ? "block" : "fix", "No business owner named");
-  if (!v.category) add("unclassified", top ? "block" : "fix", "Service type unknown");
+  if (!v.category) add("unclassified", "block", "Service type unknown");
   if (!v.contract_end) add("contract_date_missing", top ? "fix" : "note", v.contract_note ? `Contract end not usable ("${v.contract_note}")` : "No contract end date");
   else if (v.contract_end < asOf) add("contract_expired", top ? "block" : "fix", `Contract ended ${v.contract_end}`);
   else if (daysBetween(asOf, v.contract_end) <= 90) add("contract_expiring", "fix", `Contract ends ${v.contract_end}, within 90 days`);

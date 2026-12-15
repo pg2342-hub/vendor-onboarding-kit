@@ -93,10 +93,12 @@ test("classification: rules on clear words, recorded Claude answer otherwise, lo
   assert.equal(classify(v, { temenos: { category: "core_processing", confidence: 0.4, reason: "?" } }).category, null);
 });
 
-test("tiers follow customer data, customer contact and spend; the old critical flag is never silently dropped", () => {
+test("tiers follow category, customer data and spend; unknown services are held at high; the old critical flag is never silently dropped", () => {
   assert.equal(assignTier({ category: "office_supplies", annual_spend: 3000 }).tier, "low");
   assert.equal(assignTier({ category: "office_supplies", annual_spend: 80000 }).tier, "moderate");
-  assert.equal(assignTier({ category: "software", npi_access: true, customer_facing: true }).tier, "critical");
+  assert.equal(assignTier({ category: "software", npi_access: true, customer_facing: true }).tier, "high");
+  assert.equal(assignTier({ category: null }).tier, "high");
+  assert.equal(assignTier({ category: "core_processing" }).tier, "critical");
   const t = assignTier({ category: "facilities", critical_flag: true });
   assert.equal(t.tier, "critical");
   assert.ok(t.disagreement);
@@ -121,4 +123,10 @@ test("sample end to end: deterministic, nothing invented", () => {
   assert.ok(a.sql.startsWith("-- Generated"));
   // every vendor in the import traces back to a source row
   assert.ok(a.vendors.every(v => v.source_rows.length > 0));
+});
+
+test("dates: impossible dates are unreadable and day-first dates are read as such", () => {
+  assert.equal(parseDate("2026-02-30").value, null);
+  assert.equal(parseDate("25/12/2025").value, "2025-12-25");
+  assert.equal(parseDate("12/25/2025").value, "2025-12-25");
 });

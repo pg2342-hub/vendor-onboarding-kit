@@ -2,6 +2,7 @@ import { normName } from "./normalize.js";
 
 // Keyword rules: only fire on clear words. Anything vague is left for Claude or a person.
 const RULES = [
+  ["insurance", /\b(insurance|broker of record|bond coverage|d&o)\b/],
   ["fintech_partner", /\b(baas|banking[- ]as[- ]a[- ]service|program manager|fintech partner|sponsor bank|embedded banking|fbo account|partner program)\b/],
   ["core_processing", /\b(core (banking|processing|system|platform)|core processor|general ledger and deposit|deposit and loan system)\b/],
   ["digital_banking", /\b(online banking|mobile banking|digital banking|internet banking|bill pay)\b/],
@@ -10,7 +11,7 @@ const RULES = [
   ["kyc_aml_fraud", /\b(kyc|aml|bsa|anti[- ]money|fraud|sanctions|ofac|identity verification)\b/],
   ["cybersecurity", /\b(cyber|security operations|soc monitoring|siem|endpoint|penetration test|pen test|firewall|vulnerability|mdr|edr)\b/],
   ["cloud_hosting", /\b(cloud|hosting|data center|colocation|iaas|aws|azure)\b/],
-  ["lending", /\b(loan origination|loan servicing|mortgage|lending platform|underwriting|los)\b/],
+  ["lending", /\b(loan origination|loan servicing|mortgage|lending platform|underwriting|los(?! angeles))\b/],
   ["collections", /\b(collections?|debt recovery|recovery agency)\b/],
   ["print_mail", /\b(statement (printing|rendering)|print and mail|mail house|notices printing)\b/],
   ["atm_branch_tech", /\b(atm|itm|teller|check (imaging|scanning|processing)|branch equipment|cash recycler)\b/],
@@ -20,7 +21,6 @@ const RULES = [
   ["professional_services", /\b(audit|legal|law firm|attorney|consulting|advisory|accounting firm|cpa|examination prep)\b/],
   ["marketing", /\b(marketing|advertising|agency|branding|creative|social media|seo)\b/],
   ["courier_armored", /\b(courier|armored|cash transport)\b/],
-  ["insurance", /\b(insurance|broker of record|bond coverage|d&o)\b/],
   ["facilities", /\b(janitorial|cleaning|hvac|landscaping|maintenance|security guard|elevator|pest|facilities|snow removal)\b/],
   ["office_supplies", /\b(office supplies|toner|paper|coffee|water service|shredding|furniture|printing supplies)\b/],
   ["software", /\b(software|saas|subscription|license|platform)\b/],
