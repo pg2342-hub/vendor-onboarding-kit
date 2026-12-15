@@ -1,0 +1,134 @@
+{
+ "as_of": "2026-12-15",
+ "seeded": {
+  "inventory_rows": 140,
+  "unique_vendors": 112,
+  "duplicate_rows": 28,
+  "ap_rows": 131,
+  "shadow_vendors": 14,
+  "shadow_vendors_over_10k": 9,
+  "retire_candidates": 6
+ },
+ "code_only": {
+  "setup": "Code only",
+  "headers_mapped": "16/18",
+  "duplicate_rows_resolved": 18,
+  "duplicate_rows_seeded": 28,
+  "false_merges": 0,
+  "false_merge_detail": [],
+  "review_queue": 13,
+  "shadow_vendors_found": 9,
+  "shadow_vendors_seeded": 9,
+  "false_shadows": 8,
+  "false_shadow_detail": [
+   "Amazon Web Services",
+   "ABM Industries",
+   "Jack Henry & Associates",
+   "Bryan Cave Leighton Paisner",
+   "Transworld Systems",
+   "Verizon",
+   "ADP",
+   "Federal Reserve Bank of New York"
+  ],
+  "categories_right": 59,
+  "categories_total": 139,
+  "unclassified": 70,
+  "category_errors": [
+   {
+    "vendor": "Alkami Technology",
+    "got": "software",
+    "want": "digital_banking"
+   },
+   {
+    "vendor": "Snowflake",
+    "got": "software",
+    "want": "data_analytics"
+   },
+   {
+    "vendor": "Chubb",
+    "got": "cybersecurity",
+    "want": "insurance"
+   },
+   {
+    "vendor": "Treliant",
+    "got": "kyc_aml_fraud",
+    "want": "professional_services"
+   },
+   {
+    "vendor": "MARSH MCLENNAN AGENCY",
+    "got": "marketing",
+    "want": "insurance"
+   },
+   {
+    "vendor": "Teslar Software",
+    "got": "software",
+    "want": "lending"
+   },
+   {
+    "vendor": "FIVETRAN INC",
+    "got": "software",
+    "want": "data_analytics"
+   },
+   {
+    "vendor": "SARDINE INC",
+    "got": "software",
+    "want": "kyc_aml_fraud"
+   },
+   {
+    "vendor": "Middesk",
+    "got": "software",
+    "want": "kyc_aml_fraud"
+   },
+   {
+    "vendor": "Cloudflare",
+    "got": "software",
+    "want": "cybersecurity"
+   }
+  ],
+  "retire_found": 6,
+  "retire_seeded": 6,
+  "vendors_total": 139,
+  "blocking": 58,
+  "tiers": {
+   "critical": 42,
+   "high": 30,
+   "moderate": 51,
+   "low": 16
+  }
+ },
+ "with_claude": {
+  "setup": "Code + recorded Claude answers",
+  "headers_mapped": "17/18",
+  "duplicate_rows_resolved": 25,
+  "duplicate_rows_seeded": 28,
+  "false_merges": 0,
+  "false_merge_detail": [],
+  "review_queue": 3,
+  "shadow_vendors_found": 9,
+  "shadow_vendors_seeded": 9,
+  "false_shadows": 1,
+  "false_shadow_detail": [
+   "Verizon"
+  ],
+  "categories_right": 113,
+  "categories_total": 125,
+  "unclassified": 11,
+  "category_errors": [
+   {
+    "vendor": "Qualtrics",
+    "got": "software",
+    "want": "data_analytics"
+   }
+  ],
+  "retire_found": 6,
+  "retire_seeded": 6,
+  "vendors_total": 125,
+  "blocking": 36,
+  "tiers": {
+   "critical": 46,
+   "high": 25,
+   "moderate": 45,
+   "low": 9
+  }
+ }
+}

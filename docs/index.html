@@ -1,0 +1,405 @@
+<!doctype html><html lang="en"><head>
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vendor inventory onboarding kit</title>
+<meta name="description" content="Turns a bank's messy vendor inventory and AP vendor file into a clean, risk-tiered import file, setup config, gap list and go-live checklist, in the browser.">
+<style>
+/* Shared demo layout, copied from the approved pilots. Keep it; add page-specific rules below it. */
+
+.head{padding:8px 0 0}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:38em}
+/* verdict: the same 25 cases under the same gate, one square per case */
+.verdict{margin:36px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 24px;border-bottom:1px solid var(--rule)}
+.vhead h2{all:unset;font:300 22px/1.2 var(--serif)}
+.vhead p{margin:0;color:var(--ink-2);font-size:15px}
+.vhead p b{color:var(--ink)}
+.vrow,.arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em 5.5em;align-items:center;gap:20px;padding:22px 24px}
+.vrow+.vrow{border-top:1px solid var(--rule-soft)}
+.vwho b,.awho b{display:block;font:300 20px/1.2 var(--serif)}
+.vwho span,.awho span{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}
+.cell{display:block;aspect-ratio:1;border-radius:4px;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s}
+.cell.pass{background:var(--green)}
+.cell.fail{background:var(--paper);border-color:var(--ink)}
+.cell.crit{background:var(--ink)}
+.cell:hover,.cell:focus-visible,.cell.lit{transform:translateY(-3px);box-shadow:0 6px 12px -6px rgb(27 26 23/.5)}
+.vscore b{font:300 44px/1 var(--serif)}
+.vscore span{display:block;color:var(--ink-2);font-size:13px;line-height:1.35;margin-top:4px}
+.gate{justify-self:end;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 14px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:14px 24px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid transparent}
+.legend .pass{background:var(--green)}.legend .fail{border-color:var(--ink)}.legend .crit{background:var(--ink)}
+/* page body: content and a side column */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start;margin-top:8px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.point{font-size:17px;max-width:40em;margin:0}
+.point b{font-weight:500}
+.seg{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;margin:0 0 16px;background:#f7f7f5}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
+.seg button span{font-weight:400;opacity:.8}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.n{font-family:var(--mono);font-size:13px}
+.tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
+.v{white-space:nowrap;font-weight:500}
+.v.ok{color:var(--green)}
+.v.bad{white-space:normal;color:var(--ink)}
+.v.bad.crit::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--ink);margin-right:6px;vertical-align:1px}
+.why{font-weight:400;font-size:13px;color:var(--ink-2);margin-top:4px;max-width:240px}
+#cases tr.lit td{background:var(--green-wash)}
+#cases tr{scroll-margin-top:24px}
+.abl{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.arow{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.arow+.arow{border-top:1px solid var(--rule-soft)}
+.ascore{font:400 15px/1 var(--sans);color:var(--ink-2)}
+.ascore b{font:300 30px/1 var(--serif);color:var(--ink)}
+.ascore span{display:block;font-size:13px;margin-top:4px}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule div{border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:#f7f7f5}
+.rule div:last-child{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rule h3{margin:0 0 6px;font:300 22px/1.2 var(--serif)}
+.rule p{margin:0 0 10px;font-size:15px;opacity:.85}
+.rule ul{margin:0;font-size:15px}
+.rule div:last-child li::marker{color:rgb(244 242 236/.6)}
+.sev{font:500 12px/1 var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--rule)}
+.sev-critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sev-low{color:var(--ink-2)}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px;order:2}
+ .vrow{grid-template-columns:minmax(0,1fr) auto;gap:14px 16px}
+ .vrow .strip{grid-column:1/-1;grid-row:2}
+ .vscore{grid-row:3}.vrow .gate{grid-row:3}
+ .arow{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}
+ .arow .strip{grid-column:1/-1;grid-row:2}
+ .ascore{grid-column:2;grid-row:1}
+ .rule{grid-template-columns:1fr}
+}
+@media (max-width:640px){.vrow,.arow{padding:18px}.vhead{padding:16px 18px}.strip{gap:3px}.tx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+
+/* ---- page-specific rules go here ---- */
+.ws{margin:32px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;display:grid;grid-template-columns:300px minmax(0,1fr);overflow:hidden}
+.ws-in{padding:20px 20px 22px;border-right:1px solid var(--rule);display:grid;gap:18px;align-content:start}
+.ws-out{padding:20px 22px 22px;min-width:0;background:var(--paper)}
+.ws h3{margin:0 0 8px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.file{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:14px}
+.file b{display:block;font:400 13px/1.3 var(--mono);word-break:break-all}
+.file span{color:var(--ink-2);font-size:13px}
+.file label{display:inline-block;margin-top:6px;font-size:13px;text-decoration:underline;cursor:pointer;color:var(--ink)}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.ws .seg{margin:0}
+.ws .seg button{min-height:30px;padding:0 11px;font-size:13px}
+.maps{list-style:none;margin:0;padding:0;font-size:13px;max-height:270px;overflow:auto}
+.maps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:5px 0;border-bottom:1px solid var(--rule-soft)}
+.maps code{font:400 12px/1.3 var(--mono);word-break:break-all}
+.maps .to{grid-column:1/-1;color:var(--ink-2)}
+.how{font:400 11px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:3px 6px;white-space:nowrap;align-self:start}
+.how.claude{background:var(--green-wash);color:var(--green-deep);border-color:transparent}
+.how.miss{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.small{font-size:13px;color:var(--ink-2);margin:0}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 14px}
+.status .gate{justify-self:auto}
+.status p{margin:0;color:var(--ink-2);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.kpi{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;background:#f7f7f5}
+.kpi b{display:block;font:300 30px/1 var(--serif)}
+.kpi span{display:block;font-size:12px;color:var(--ink-2);margin-top:4px;line-height:1.3}
+.tabs{margin:0 0 12px}
+.pane{max-height:520px;overflow:auto;border:1px solid var(--rule);border-radius:12px}
+.pane table{margin:0;font-size:13px}
+.pane th{position:sticky;top:0;background:var(--paper);z-index:1}
+.pane td,.pane th{padding:7px 10px;vertical-align:top}
+.pane pre{margin:0;border-radius:0;max-height:none;font-size:12px;background:transparent}
+.tier{font:500 11px/1 var(--mono);padding:4px 7px;border-radius:999px;border:1px solid var(--rule);white-space:nowrap;display:inline-block}
+.tier.critical{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tier.high{border-color:var(--ink)}
+.tier.moderate{background:var(--green-wash);color:var(--green-deep);border-color:transparent}
+.tier.low{color:var(--ink-2)}
+.sv{font:500 11px/1 var(--mono);white-space:nowrap}
+.sv.block{background:var(--ink);color:var(--paper);padding:4px 7px;border-radius:999px}
+.sv.fix{border:1px solid var(--ink);padding:3px 6px;border-radius:999px}
+.sv.note{color:var(--ink-2)}
+.sub{color:var(--ink-2);font-size:12px;margin-top:2px}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dl button{min-height:32px;padding:0 12px;font-size:13px}
+.tierf{margin:0 0 10px}
+.flow{width:100%;height:auto;display:block;margin:8px 0 4px}
+.flow text{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.flow .lab{font-size:12px;fill:var(--ink-2)}
+.flow .big{font-family:var(--serif);font-weight:300;font-size:24px}
+.cmp td b{font:300 22px/1 var(--serif)}
+.err{color:var(--ink);background:var(--green-wash);border-radius:8px;padding:8px 10px;font-size:13px;display:none}
+@media (max-width:900px){.ws{grid-template-columns:minmax(0,1fr)}.ws-in{border-right:0;border-bottom:1px solid var(--rule)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-out,.ws-in{padding:16px}}
+</style></head><body>
+<!-- demo-chrome --><header class="demo-top"><a class="demo-brand" href="https://pranavgudise.dev/"><svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><g class="n"><path class="f" d="M15.5 8.5 L 13.4 13.4 L 8.5 15.5 L 10.6 10.6 Z"/></g><circle class="p" cx="12" cy="12" r=".7"/></svg><span>Pranav Gudise</span></a><a class="pill" href="https://github.com/pg2342-hub/vendor-onboarding-kit">Code on GitHub</a></header><!-- /demo-chrome -->
+<main>
+
+<div class="head">
+<h1>Vendor inventory onboarding kit</h1>
+<p class="lead">The first week of putting a bank on a third-party risk platform is spent on its vendor list. Give this kit the old vendor inventory and the accounts payable vendor file; it merges duplicates, finds vendors that are paid but never reviewed, assigns risk tiers, and writes the import file, setup config and go-live checklist. It runs here in your browser on a sample, or on your own CSVs.</p>
+</div>
+
+<section class="ws" aria-label="Onboarding workspace">
+  <div class="ws-in">
+    <div>
+      <h3>Files</h3>
+      <div style="display:grid;gap:8px">
+        <div class="file"><b id="f-inv">vendor_inventory.csv</b><span id="f-inv-n">sample</span><br><label>Use my own CSV<input type="file" accept=".csv,text/csv" id="u-inv"></label></div>
+        <div class="file"><b id="f-ap">ap_vendor_master.csv</b><span id="f-ap-n">sample</span><br><label>Use my own CSV<input type="file" accept=".csv,text/csv" id="u-ap"></label></div>
+        <button type="button" class="button" id="reset" style="min-height:32px;font-size:13px">Back to the sample</button>
+        <p class="err" id="err" role="alert"></p>
+      </div>
+    </div>
+    <div>
+      <h3>Hard calls</h3>
+      <div class="seg" role="radiogroup" aria-label="Who settles the hard calls" id="mode">
+        <button type="button" role="radio" aria-checked="true" data-m="claude">Code + Claude answers</button>
+        <button type="button" role="radio" aria-checked="false" data-m="code">Code only</button>
+      </div>
+      <p class="small" style="margin-top:8px" id="mode-note"></p>
+    </div>
+    <div>
+      <h3>Columns found</h3>
+      <ul class="maps" id="maps"></ul>
+    </div>
+  </div>
+  <div class="ws-out">
+    <div class="status" id="status"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="seg tabs" role="radiogroup" aria-label="Output" id="tabs">
+      <button type="button" role="radio" aria-checked="true" data-t="vendors">Vendors</button>
+      <button type="button" role="radio" aria-checked="false" data-t="blockers">Blockers</button>
+      <button type="button" role="radio" aria-checked="false" data-t="shadow">Paid, not in inventory</button>
+      <button type="button" role="radio" aria-checked="false" data-t="review">Review queue</button>
+      <button type="button" role="radio" aria-checked="false" data-t="yaml">workspace.yaml</button>
+      <button type="button" role="radio" aria-checked="false" data-t="check">Checklist</button>
+      <button type="button" role="radio" aria-checked="false" data-t="sql">load.sql</button>
+    </div>
+    <div id="tierf"></div>
+    <div class="pane" id="pane" tabindex="0" aria-live="polite"></div>
+    <div class="dl" id="dl">
+      <button type="button" class="button" data-f="import.csv">import.csv</button>
+      <button type="button" class="button" data-f="gaps.csv">gaps.csv</button>
+      <button type="button" class="button" data-f="review_queue.csv">review_queue.csv</button>
+      <button type="button" class="button" data-f="workspace.yaml">workspace.yaml</button>
+      <button type="button" class="button" data-f="load.sql">load.sql</button>
+      <button type="button" class="button" data-f="checklist.md">checklist.md</button>
+    </div>
+  </div>
+</section>
+
+<div class="layout">
+<div class="content">
+  <h2 id="why">Why start with the vendor list</h2>
+  <p class="point">Every risk platform is only as good as the inventory loaded into it. A bank's list usually lives in two places that disagree: the vendor management spreadsheet, and the payables system that actually pays people. <b>Loading the spreadsheet as it is carries its duplicates and blind spots into the new platform; reconciling the two by hand takes the first week of every deployment.</b> This kit does that week's mechanical work and leaves a short list of decisions for the bank's owners.</p>
+
+  <h2 id="flow">From two files to one inventory</h2>
+  <div id="flowbox"></div>
+  <p class="note" id="flownote"></p>
+
+  <h2 id="claude">What Claude decided, and what code still checks</h2>
+  <p class="note" style="margin-top:0">Claude answers three kinds of question that rules cannot settle: column names nobody has seen before, names that might be the same company, and what a vaguely described vendor actually does. Each answer below was recorded from three independent runs; only answers given with confidence 0.8 or higher merge anything, and code alone assigns tiers and gaps.</p>
+  <div class="seg" role="radiogroup" aria-label="Kind of answer" id="ctabs">
+    <button type="button" role="radio" aria-checked="true" data-c="pairs">Same company?</button>
+    <button type="button" role="radio" aria-checked="false" data-c="cls">Service type</button>
+    <button type="button" role="radio" aria-checked="false" data-c="headers">Columns</button>
+  </div>
+  <div class="scroll"><table id="ctable"></table></div>
+
+  <h2 id="check">Checked against the seeded sample</h2>
+  <p class="note" style="margin-top:0">The sample was built with known problems (duplicate rows, renamed vendors, vendors paid but never inventoried, vague descriptions), recorded in <code>samples/truth.json</code>. The same code ran twice on it: once on its own, once with the recorded Claude answers.</p>
+  <div class="scroll"><table class="cmp" id="cmp"></table></div>
+  <p class="note" id="costnote"></p>
+</div>
+
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#why">Why start with the vendor list</a><a href="#flow">From two files to one inventory</a><a href="#claude">What Claude decided</a><a href="#check">Checked against the sample</a></nav>
+  <div><h3>Data</h3><p>Both sample files are synthetic. Vendor names are real companies used for realism; every relationship, owner, date, amount and document status is invented, and the fintech partner programs are fictional. Files you load stay in your browser.</p></div>
+  <div><h3>Tier rules</h3><p>Code assigns every tier, following the 2023 Interagency Guidance on Third-Party Relationships: category sets a floor, customer data plus customer contact makes a vendor critical, spend can raise it, and a critical flag in the old file is never dropped silently.</p></div>
+  <div><h3>Run it yourself</h3><p>Node 20 or later; the kit has no dependencies.</p><pre>node cli.js --inventory inv.csv \
+  --ap ap.csv --out out</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/vendor-onboarding-kit">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script type="module">
+import { run, IMPORT_COLUMNS } from "./app/pipeline.js";
+import { toCsv } from "./app/csv.js";
+import { CATEGORIES, TIERS, TIER_LABEL } from "./app/taxonomy.js";
+import { FIELDS } from "./app/headers.js";
+
+const AS_OF = "2026-12-15";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = n => (n || n === 0) ? "$" + Math.round(n).toLocaleString("en-US") : "";
+const getText = u => fetch(u).then(r => (r.ok ? r.text() : ""));
+const getJson = u => fetch(u).then(r => (r.ok ? r.json() : null)).catch(() => null);
+
+const [invSample, apSample, recorded, score, usage] = await Promise.all([
+  getText("data/vendor_inventory.csv"), getText("data/ap_vendor_master.csv"),
+  getJson("data/recorded.json"), getJson("data/score.json"), getJson("data/usage.json"),
+]);
+const state = { inv: invSample, ap: apSample, invName: "vendor_inventory.csv", apName: "ap_vendor_master.csv", sample: true, mode: recorded ? "claude" : "code", tab: "vendors", tier: "all", r: null };
+if (!recorded) { document.querySelector('#mode [data-m="claude"]').disabled = true; }
+
+function seg(el, attr, cb) {
+  const bs = [...el.querySelectorAll("button")];
+  bs.forEach(b => b.addEventListener("click", () => { bs.forEach(x => x.setAttribute("aria-checked", String(x === b))); cb(b.dataset[attr]); }));
+}
+
+function compute() {
+  $("err").style.display = "none";
+  try {
+    state.r = run({ inventoryText: state.inv, apText: state.ap, asOf: AS_OF, recorded: recorded || {}, useClaude: state.mode === "claude" });
+  } catch (e) { $("err").textContent = e.message; $("err").style.display = "block"; return; }
+  render();
+}
+
+function render() {
+  const r = state.r, s = r.summary;
+  $("f-inv").textContent = state.invName; $("f-ap").textContent = state.apName;
+  $("f-inv-n").textContent = `${s.inventory_rows} rows${state.sample ? ", sample" : ""}`;
+  $("f-ap-n").textContent = `${s.ap_rows} rows${state.sample ? ", sample" : ""}`;
+  $("mode-note").textContent = state.mode === "claude"
+    ? `Uses the ${recorded?.runs || 3}-run Claude answers recorded for the sample. On your own files, names not in that record fall back to the review queue.`
+    : "Rules only. Anything uncertain goes to the review queue or stays unclassified.";
+  $("maps").innerHTML = ["inventory", "ap"].flatMap(k => r.headerMap[k].map(m => `<li><code>${esc(m.header)}</code><span class="how ${m.how === "claude" ? "claude" : m.field ? "" : "miss"}">${m.how === "claude" ? "Claude" : m.field ? (m.how === "rule" ? "rule" : "fuzzy") : m.how === "ignored" ? "ignored" : "unmapped"}</span><span class="to">${m.field ? "→ " + m.field.replace(/_/g, " ") : m.how === "ignored" ? "not needed" : "not used"}</span></li>`)).join("");
+  const blocks = s.blocking;
+  $("status").innerHTML = `<span class="gate ${blocks ? "nogo" : "go"}">${blocks ? "NOT READY" : "READY"}</span><p>${blocks ? `<b>${blocks}</b> items block go-live; ` : ""}${s.inventory_rows} inventory rows and ${s.ap_rows} AP rows became <b>${s.vendors_total}</b> vendors.</p>`;
+  const k = [[s.vendors_total, "vendors to import"], [s.tiers.critical, "critical vendors"], [s.merges, "duplicate rows merged"], [s.shadow_vendors, "paid but not in the inventory"], [s.review_pairs, "pairs for a person to confirm"]];
+  $("kpis").innerHTML = k.map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join("");
+  renderTab(); renderFlow(); renderCmp();
+}
+
+function tierChip(t) { return `<span class="tier ${t}">${TIER_LABEL[t]}</span>`; }
+
+function renderTab() {
+  const r = state.r, t = state.tab;
+  $("tierf").innerHTML = "";
+  let html = "";
+  if (t === "vendors") {
+    $("tierf").innerHTML = `<div class="seg tierf" role="radiogroup" aria-label="Filter by tier">${["all", ...TIERS].map(x => `<button type="button" role="radio" aria-checked="${state.tier === x}" data-x="${x}">${x === "all" ? "All" : TIER_LABEL[x]}&nbsp; <span>${x === "all" ? r.vendors.length : r.summary.tiers[x]}</span></button>`).join("")}</div>`;
+    seg($("tierf").firstChild, "x", x => { state.tier = x; renderTab(); });
+    const rows = r.vendors.filter(v => state.tier === "all" || v.tier === state.tier);
+    html = `<table><thead><tr><th>Vendor</th><th>Tier</th><th>Service</th><th>Owner</th><th>Spend</th><th>Next review</th></tr></thead><tbody>${rows.map(v => `<tr><td><b>${esc(v.vendor_name)}</b>${v.aliases.length ? `<div class="sub">also ${esc(v.aliases.join(", "))}</div>` : ""}${v.source === "ap_only" ? `<div class="sub">from AP only</div>` : ""}</td><td>${tierChip(v.tier)}<div class="sub">${esc(v.tier_reasons[v.tier_reasons.length - 1] || "")}</div></td><td>${v.category ? esc(CATEGORIES[v.category].label) : "<i>unknown</i>"}${v.category_how === "claude" ? `<div class="sub">Claude: ${esc(v.category_reason)}</div>` : ""}</td><td>${esc(v.owner || "none")}</td><td class="n">${money(Math.max(v.annual_spend || 0, v.paid_12m || 0))}</td><td class="n">${esc(v.next_review_due)}</td></tr>`).join("")}</tbody></table>`;
+  } else if (t === "blockers") {
+    const g = r.gaps.filter(x => x.severity !== "note");
+    html = `<table><thead><tr><th>Vendor</th><th>Tier</th><th>Severity</th><th>Gap</th></tr></thead><tbody>${g.map(x => `<tr><td>${esc(x.vendor)}</td><td>${tierChip(x.tier)}</td><td><span class="sv ${x.severity}">${x.severity === "block" ? "BLOCKS GO-LIVE" : "FIX IN 30 DAYS"}</span></td><td>${esc(x.detail)}</td></tr>`).join("")}</tbody></table>`;
+  } else if (t === "shadow") {
+    html = `<table><thead><tr><th>Payee in AP</th><th>Paid, last 12 months</th><th>Likely service</th><th>Tier</th></tr></thead><tbody>${r.shadows.map(v => `<tr><td><b>${esc(v.vendor_name)}</b><div class="sub">GL: ${esc(v.gl_desc)}</div></td><td class="n">${money(v.paid_12m)}</td><td>${v.category ? esc(CATEGORIES[v.category].label) : "<i>unknown</i>"}${v.category_how === "claude" ? `<div class="sub">Claude: ${esc(v.category_reason)}</div>` : ""}</td><td>${tierChip(v.tier)}</td></tr>`).join("")}</tbody></table>${r.smallShadows.length ? `<p class="small" style="padding:10px">Not added: ${r.smallShadows.length} small low-risk payees under $10K (${esc(r.smallShadows.map(v => v.vendor_name).join(", "))}).</p>` : ""}`;
+  } else if (t === "review") {
+    html = r.review.length ? `<table><thead><tr><th>Name</th><th>Maybe the same as</th><th>Similarity</th><th>Note</th></tr></thead><tbody>${r.review.map(p => `<tr><td>${esc(p.a)}</td><td>${esc(p.b)}</td><td class="n">${p.score}</td><td>${esc(p.reason || "needs a person")}</td></tr>`).join("")}</tbody></table>` : `<p class="small" style="padding:12px">Nothing left to confirm.</p>`;
+  } else if (t === "yaml") html = `<pre>${esc(r.yaml)}</pre>`;
+  else if (t === "check") html = `<pre>${esc(r.checklist)}</pre>`;
+  else if (t === "sql") html = `<pre>${esc(r.sql.split("\n").slice(0, 60).join("\n"))}\n... (${r.vendors.length + r.gaps.length} inserts in the full file)</pre>`;
+  $("pane").innerHTML = html;
+  $("pane").scrollTop = 0;
+}
+
+function file(name) {
+  const r = state.r;
+  if (name === "import.csv") return toCsv(r.importRows, IMPORT_COLUMNS);
+  if (name === "gaps.csv") return toCsv(r.gaps, ["vendor_id", "vendor", "tier", "severity", "code", "detail"]);
+  if (name === "review_queue.csv") return toCsv(r.review, ["a", "b", "score", "how", "reason"]);
+  if (name === "workspace.yaml") return r.yaml;
+  if (name === "load.sql") return r.sql;
+  return r.checklist;
+}
+$("dl").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([file(b.dataset.f)], { type: "text/plain" }));
+  a.download = b.dataset.f; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+function renderFlow() {
+  const s = state.r.summary;
+  const W = 720, H = 250, colW = 120, top = 30, h = 180;
+  const total = Math.max(s.inventory_rows, s.vendors_total, s.vendors_from_inventory + s.shadow_vendors);
+  const sc = h / total;
+  const bar = (x, y, hh, fill, stroke) => `<rect x="${x}" y="${y}" width="${colW}" height="${Math.max(hh, 1)}" rx="4" fill="${fill}" ${stroke ? `stroke="${stroke}" stroke-width="1.5"` : ""}/>`;
+  let svg = `<svg class="flow" viewBox="0 0 ${W} ${H}" role="img" aria-label="Inventory rows become vendors by tier">`;
+  // column 1: inventory rows, split into kept and duplicates
+  const x1 = 10, x2 = 300, x3 = 590;
+  const kept = s.vendors_from_inventory, dup = s.inventory_rows - kept;
+  svg += bar(x1, top, kept * sc, "var(--ink)") + bar(x1, top + kept * sc + 2, dup * sc, "var(--paper)", "var(--ink)");
+  svg += `<text x="${x1}" y="18" class="lab">Inventory rows</text><text x="${x1}" y="${top + h + 34}" class="big">${s.inventory_rows}</text>`;
+  svg += `<text x="${x1 + colW + 8}" y="${top + kept * sc + dup * sc / 2 + 6}" class="lab">${dup} duplicates</text>`;
+  // column 2: unique vendors + AP-only adds
+  svg += bar(x2, top, kept * sc, "var(--ink)") + bar(x2, top + kept * sc + 2, s.shadow_vendors * sc, "var(--green)");
+  svg += `<text x="${x2}" y="18" class="lab">Unique vendors</text><text x="${x2}" y="${top + h + 34}" class="big">${s.vendors_total}</text>`;
+  svg += `<text x="${x2 + colW + 8}" y="${top + kept * sc + s.shadow_vendors * sc / 2 + 6}" class="lab">+${s.shadow_vendors} from AP</text>`;
+  svg += `<path d="M${x1 + colW} ${top} C ${x1 + colW + 80} ${top}, ${x2 - 80} ${top}, ${x2} ${top} L ${x2} ${top + kept * sc} C ${x2 - 80} ${top + kept * sc}, ${x1 + colW + 80} ${top + kept * sc}, ${x1 + colW} ${top + kept * sc} Z" fill="var(--ink)" opacity=".08"/>`;
+  // column 3: tiers stacked
+  let y = top;
+  const fills = { critical: ["var(--ink)", null], high: ["var(--paper)", "var(--ink)"], moderate: ["var(--green-wash)", null], low: ["#e8e7e2", null] };
+  TIERS.forEach(t => {
+    const n = s.tiers[t]; const hh = n * sc;
+    svg += bar(x3, y, hh, fills[t][0], fills[t][1]);
+    svg += `<text x="${x3 - 8}" y="${y + hh / 2 + 5}" text-anchor="end" class="lab">${TIER_LABEL[t]} ${n}</text>`;
+    y += hh + 2;
+  });
+  svg += `<text x="${x3}" y="18" class="lab">By tier</text>`;
+  svg += `</svg>`;
+  $("flowbox").innerHTML = svg;
+  $("flownote").textContent = `Bars are to scale. ${s.merges} merges removed ${dup} duplicate rows; ${s.shadow_vendors} vendors that are paid in AP but were never in the inventory were added (${money(s.shadow_paid)} paid in the last 12 months); ${s.small_payees} small low-risk payees were listed but not added.`;
+}
+
+function renderCmp() {
+  if (!score) { $("cmp").innerHTML = ""; return; }
+  const a = score.code_only, b = score.with_claude;
+  const row = (label, f, note) => `<tr><td>${label}${note ? `<div class="sub">${note}</div>` : ""}</td><td>${f(a)}</td><td>${b ? f(b) : "not recorded yet"}</td></tr>`;
+  $("cmp").innerHTML = `<thead><tr><th></th><th>Code only</th><th>Code + Claude answers</th></tr></thead><tbody>
+  ${row("Duplicate rows merged", s => `<b>${s.duplicate_rows_resolved}</b> of ${s.duplicate_rows_seeded}`, "renames and acronyms need more than spelling")}
+  ${row("Wrong merges", s => `<b>${s.false_merges}</b>`)}
+  ${row("Vendors paid but not inventoried, found", s => `<b>${s.shadow_vendors_found}</b> of ${s.shadow_vendors_seeded}`, "payees over $10K")}
+  ${row("Inventoried vendors wrongly flagged as missing", s => `<b>${s.false_shadows}</b>`, "AP spelled them differently (AWS, JHA, TSI)")}
+  ${row("Service type right", s => `<b>${s.categories_right}</b> of ${s.categories_total}`, "rest are wrong or unknown")}
+  ${row("Left unclassified", s => `<b>${s.unclassified}</b>`)}
+  ${row("Pairs left for a person", s => `<b>${s.review_queue}</b>`)}
+  ${row("Columns mapped", s => `<b>${s.headers_mapped}</b>`)}</tbody>`;
+  $("costnote").textContent = usage ? `Recording the Claude answers took ${usage.calls.length} calls to ${usage.model} across ${recorded.runs} runs and cost $${usage.total_cost_usd.toFixed(2)} in total. After that, the kit reruns with no model calls.` : "";
+}
+
+function renderClaude(kind) {
+  if (!recorded) { $("ctable").innerHTML = "<tr><td>Not recorded yet.</td></tr>"; return; }
+  let rows = [];
+  if (kind === "pairs") {
+    rows = Object.entries(recorded.pairs).map(([k, v]) => [k.replace(" | ", "  /  "), v.same ? "Same company" : "Different", v.confidence, v.votes, v.reason]);
+    $("ctable").innerHTML = `<thead><tr><th>Names (normalized)</th><th>Answer</th><th>Confidence</th><th>Runs agreeing</th><th>Reason</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td>${esc(r[4])}</td></tr>`).join("")}</tbody>`;
+  } else if (kind === "cls") {
+    rows = Object.entries(recorded.classifications).filter(([, v]) => v).sort((x, y) => x[0].localeCompare(y[0]));
+    $("ctable").innerHTML = `<thead><tr><th>Vendor (normalized)</th><th>Service type</th><th>Confidence</th><th>Runs agreeing</th><th>Reason</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(CATEGORIES[v.category]?.label || v.category)}</td><td class="n">${v.confidence}</td><td class="n">${v.votes}</td><td>${esc(v.reason)}</td></tr>`).join("")}</tbody>`;
+  } else {
+    rows = Object.entries(recorded.headers);
+    $("ctable").innerHTML = `<thead><tr><th>Column</th><th>Mapped to</th><th>Confidence</th><th>Runs agreeing</th><th>Reason</th></tr></thead><tbody>${rows.map(([k, v]) => `<tr><td><code>${esc(k.split("::")[1])}</code></td><td>${esc(v.field ? v.field.replace(/_/g, " ") : "not needed")}</td><td class="n">${v.confidence}</td><td class="n">${v.votes}</td><td>${esc(v.reason)}</td></tr>`).join("")}</tbody>`;
+  }
+}
+
+seg($("mode"), "m", m => { state.mode = m; compute(); });
+seg($("tabs"), "t", t => { state.tab = t; renderTab(); });
+seg($("ctabs"), "c", renderClaude);
+async function load(input, key) {
+  const f = input.files[0]; if (!f) return;
+  state[key] = await f.text(); state[key + "Name"] = f.name; state.sample = false; compute();
+}
+$("u-inv").addEventListener("change", e => load(e.target, "inv"));
+$("u-ap").addEventListener("change", e => load(e.target, "ap"));
+$("reset").addEventListener("click", () => { Object.assign(state, { inv: invSample, ap: apSample, invName: "vendor_inventory.csv", apName: "ap_vendor_master.csv", sample: true }); compute(); });
+if (state.mode === "code") { document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-checked", String(b.dataset.m === "code"))); }
+compute(); renderClaude("pairs");
+</script><!-- demo-chrome --><footer class="demo-foot"><span>A working build by <a href="https://pranavgudise.dev/">Pranav Gudise</a>. Synthetic or public data only.</span><a href="https://github.com/pg2342-hub/vendor-onboarding-kit">github.com/pg2342-hub/vendor-onboarding-kit</a></footer><!-- /demo-chrome -->
+</body></html>

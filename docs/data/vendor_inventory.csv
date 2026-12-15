@@ -1,0 +1,141 @@
+Vendor Name,Svc Description,Rel. Owner,Contract Exp.,Annual Spend ($),SOC Rpt Date,Last DD Review,Critical? (Y/N),Access to NPI,Cust. Facing,Notes,Primary Contact
+W.B. Mason,Supplies,L. Haddad,46577,$58K,,2025-06-21,n,N,N,,
+Visa,Card network membership,J. Lindqvist,5/20/28,"$560,500.00","Aug 10, 2026",,y,,,moved from old system,billing@visa.example
+Klaviyo,Email campaigns to customers,M. Reyes,5/28/2028,"$64,500",,May 2026,No,,X,,
+NCR Voyix,Digital banking (D3),S. Patel,8/20/2029,"$798,500.00",5/16/2026,3/28/26,y,,Yes,,
+Dropbox Sign,e-sign legacy,T. Nakamura,4/5/26,131k,,"Mar 25, 2025",N,,,,acct@dropboxsign.example
+Early Warning Services,,R. Feld,11/1/27,1.2M,,6/11/25,TRUE,Yes,,dup? entered by branch ops,
+Atlassian,Jira/Confluence,D. Okafor,5/7/27,"$63,500",,2024-07-28,,,,check w/ IT,
+Fiserv,Debit card processing and network services,R. Feld,Oct 2028,$446K,,9/6/2024,TRUE,y,y,,
+ICE Mortgage Technology,Mortgage servicing system,C. Ortiz,2027-04-08,180000,12/15/2026,2024-06-08,No,y,,dup? entered by branch ops,
+Bryan Cave Leighton Paisner,Regulatory counsel,T. Nakamura,"Dec 1, 2027",153500,,,FALSE,FALSE,FALSE,,support@bryancavelei.example
+nCino Inc,Commercial loan workflow and CRM,T. Nakamura,Jul 2028,294500,2024-11-04,"Apr 25, 2025",N,Y,Y,dup? entered by branch ops,support@ncino.example
+Teslar Software,Loan pipeline tool,,46891,$196K,2026-12-07,4/4/25,FALSE,,y,,
+MARSH MCLENNAN AGENCY ,Broker of record,M. Reyes,"Dec 1, 2028",$32K,4/7/2026,2025-08-17,,N,N,,acct@marshmclenna.example
+ReadyRefresh,Water service,C. Ortiz,8/9/2027,"$47,000.00",,,N,N,n,dup? entered by branch ops,
+Box,File sharing,R. Feld,Mar 2027,"$26,000.00",,2026-08-24,FALSE,N,No,,support@box.example
+Galileo,Processor for partner card programs,,,1239k,,,Y,TRUE,Y,dup? entered by branch ops,csm@galileofinan.example
+Verizon,Phone and circuits,A. Romano,"Dec 18, 2028",54k,,Sep 2025,n,,No,,acct@verizon.example
+"Finxact, Inc.",Next-gen core pilot,D. Okafor,2026-08-09,"$1,050,500",11/9/24,Jun 2024,Y,,,,acct@finxact.example
+Okta,SSO for staff,M. Reyes,3/8/2027,"$242,500.00",2024-08-19,46068,n,,,,support@okta.example
+Deluxe,Checks and statements,,46485,$404K,45733,45257,N,TRUE,TRUE,,billing@deluxe.example
+Mastercard,Card network fees,M. Reyes,"Jul 24, 2026",$463K,9/1/2026,10/29/2026,Yes,TRUE,Yes,,
+Arctic Wolf,24x7 managed detection (MDR),K. Brennan,10/26/2027,$275K,2024-09-30,2025-12-10,No,TRUE,,moved from old system,
+"ComplyAdvantage, Inc.",Sanctions and adverse media screening,T. Nakamura,9/4/28,330k,,Mar 2025,,TRUE,n,,acct@complyadvant.example
+Treasury Prime,Banking API middleware for partner programs,K. Brennan,2029-05-24,"$297,000.00",2026-01-05,2024-01-22,TRUE,Yes,Y,,acct@treasuryprim.example
+Coalfire,Annual penetration test,L. Haddad,2029-06-18,361k,,Sep 2025,N,y,,,
+Nasdaq Verafin,,R. Feld,2029-08-08,"$382,000.00",2024-10-31,Jul 2026,FALSE,Y,n,dup? entered by branch ops,
+Palo Alto Networks,Firewalls,S. Patel,"Aug 6, 2028","$179,500",2026-06-07,8/21/26,N,TRUE,n,,
+Crowe,Internal audit outsource,D. Okafor,2029-02-09,"$21,500",,Nov 2025,FALSE,No,,,
+nCino,Commercial loan workflow and CRM,A. Romano,Jul 2028,294500,2024-11-04,2025-06-15,N,Y,Y,,support@ncino.example
+Kore.ai,Chatbot on website and app,C. Ortiz,46430,977k,,2025-10-14,X,,Y,,
+Rapid7,Vulnerability scanning,K. Brennan,5/17/2027,$328K,,Feb 2026,N,TRUE,n,,
+Gusto,Payroll - legacy subsidiary,A. Romano,Oct 2025,"$118,500.00",2025-12-04,2025-07-04,N,,FALSE,,
+Smartsheet,Project tracking,R. Feld,46582,$120K,,46118,FALSE,N,,,support@smartsheet.example
+Larkspur Pay,"Partner program, FBO accounts for payouts",,2028-04-21,198k,"Nov 9, 2026",,y,Yes,TRUE,,
+Workday,HR system,M. Reyes,46854,$14K,,5/26/25,y,,FALSE,,
+Cintas,Uniforms and first aid,S. Patel,46653,"$49,000.00",,Dec 2025,No,,FALSE,,acct@cintas.example
+Bloomberg Finance LP,,R. Feld,,varies,,"Sep 6, 2024",FALSE,TRUE,,dup? entered by branch ops,
+Harland Clarke,Check printing,A. Romano,"Aug 3, 2029","$397,500.00","Sep 3, 2024","May 14, 2025",,TRUE,,,acct@harlandclark.example
+Verizon Business,,T. Nakamura,"Dec 18, 2028",54k,,2024-09-27,n,,No,dup? entered by branch ops,acct@verizon.example
+Brightwell Card Co,,L. Haddad,46535,varies,"Sep 16, 2025",Oct 2024,y,,y,dup? entered by branch ops,
+Kasasa,Rewards checking program,A. Romano,7/25/28,23000,,5/8/2025,X,,,,
+Lithic,Virtual card issuing for partners,T. Nakamura,2026-06-22,1284k,Apr 2026,7/23/2025,y,Yes,,check w/ IT,
+Salesforce,CRM,L. Haddad,1/1/29,81000,,"Jul 2, 2026",No,,,,
+Otis Elevator Co,Elevator maintenance,,3/26/2029,"$14,500",,6/24/25,N,N,FALSE,dup? entered by branch ops,
+TransUnion,Fraud scores,M. Reyes,46670,"$90,000",12/23/2025,2/1/25,N,Y,N,,billing@transunion.example
+ABM Industries,Janitorial - HQ,C. Ortiz,2028-08-27,$57K,46253,2025-03-20,FALSE,,,,
+Travelers,Financial institution bond,,Aug 2029,8k,,2025-08-03,No,FALSE,,,billing@travelers.example
+Iron Mountain,Shredding and records storage,M. Reyes,"Jan 14, 2029",9k,,"Apr 9, 2026",Yes,n,N,,
+ADP,Payroll,K. Brennan,8/1/2027,$70K,,,n,N,FALSE,,
+ComplyAdvantage,Sanctions and adverse media screening,T. Nakamura,9/4/28,330k,,Mar 2025,,TRUE,n,,acct@complyadvant.example
+Cushman & Wakefield,Property management,M. Reyes,4/2/2029,$32K,,46285,n,No,,check w/ IT,
+Marsh McLennan Agency,Broker of record,M. Reyes,"Dec 1, 2028",$32K,4/7/2026,2025-08-17,,N,N,,acct@marshmclenna.example
+Visa U.S.A. Inc.,Card network membership,,5/20/28,"$560,500.00",,2024-05-16,y,,,dup? entered by branch ops,billing@visa.example
+Zelle (Early Warning Services),P2P network,R. Feld,11/1/27,1.2M,"Jun 15, 2025",2025-07-24,TRUE,Yes,,,
+Moritt Hock & Hamroff,Outside counsel,A. Romano,2027-08-09,"$88,000.00",,6/3/24,N,n,n,,billing@moritthockha.example
+Sterling Check,Employee background checks,,2029-06-06,"$110,500.00",,2024-01-12,n,,FALSE,,
+Lumen,,,"May 15, 2028",TBD,9/2/25,7/9/2025,No,,,dup? entered by branch ops,support@lumentechnol.example
+Staples,Office supplies,C. Ortiz,46956,"$28,000",2026-09-04,,n,No,,check w/ IT,
+Abrigo,CECL and ALM modeling,M. Reyes,,TBD,,"Mar 12, 2026",,Y,No,,
+Plaid,Account linking for customers,D. Okafor,46815,"$448,500.00",12/2/26,"Jan 20, 2024",,TRUE,Yes,,support@plaid.example
+NCR Atleos,ATM fleet services,J. Lindqvist,2/28/28,181k,,2/11/24,n,TRUE,,,support@ncratleos.example
+Five9,Contact center phones,S. Patel,2/6/29,"$56,500.00",,45649,n,N,n,,csm@five.example
+DocuSign,E-signature,,see notes,"$93,000",,"Dec 14, 2025",n,,n,check w/ IT,csm@docusign.example
+Treliant,Consulting - BSA lookback,A. Romano,Jun 2029,153k,,,N,,,,
+Brink's,Armored car service,,2029-01-21,$151K,,Nov 2023,FALSE,N,No,,billing@brinks.example
+Larkspur Payments,"Partner program, FBO accounts for payouts",T. Nakamura,2028-04-21,198k,"Nov 9, 2026",1/30/25,y,Yes,TRUE,dup? entered by branch ops,
+Galileo Financial Technologies,Processor for partner card programs,K. Brennan,,1239k,"May 26, 2026",,Y,TRUE,Y,,csm@galileofinan.example
+Microsoft Corporation,,,Jan 2028,90k,,"Dec 9, 2024",No,N,N,dup? entered by branch ops,
+Bottomline Technologies,ACH origination for business clients,T. Nakamura,2027-10-05,1396k,2025-06-25,12/26/23,Y,TRUE,N,,support@bottomlinete.example
+Baker Hill,Small business lending platform,L. Haddad,TBD,"$389,000.00",3/24/25,8/17/2026,,Yes,X,check w/ IT,
+GLIA ,"Digital customer service (chat, video)",R. Feld,10/22/2026,486000,Jun 2025,2024-02-26,n,,Y,,
+Arctic Wolf Networks,,,10/26/2027,$275K,2024-09-30,Oct 2024,No,TRUE,,dup? entered by branch ops,
+Vericast,Check printing,,"Aug 3, 2029","$397,500.00","Sep 3, 2024",11/29/2024,,TRUE,,dup? entered by branch ops,acct@harlandclark.example
+S&P Global,Peer bank data,D. Okafor,auto-renew,$74K,,45661,No,Yes,No,,
+Unit21,Transaction monitoring and case management,R. Feld,"Jul 25, 2028","$58,000.00","Aug 20, 2026",Sep 2024,,Yes,n,,
+Equifax,Credit data,L. Haddad,4/8/2028,"$331,500",Sep 2024,"Aug 12, 2025",FALSE,X,y,,acct@equifax.example
+Broadridge,Notices printing and mailing,,47149,"$394,000.00","May 16, 2026",3/22/2024,TRUE,Y,X,,support@broadridge.example
+Brightwell Cards,BaaS program - prepaid cards,R. Feld,46535,varies,"Sep 16, 2025",46289,y,,y,,
+Brinks Company,,,2029-01-21,$151K,,8/3/2024,FALSE,N,No,dup? entered by branch ops,billing@brinks.example
+Northpine Money,Embedded deposit accounts for gig workers,J. Lindqvist,10/23/27,$201K,,45567,Yes,Y,,,billing@northpinemon.example
+Q2 Software,Online and mobile banking for consumer and business,L. Haddad,9/2/27,"$877,000.00","Feb 3, 2026",2025-07-02,Yes,,,,
+Experian,Credit reports for underwriting,C. Ortiz,46748,"$161,000",10/20/24,"Jun 17, 2026",No,y,Yes,,support@experian.example
+Comcast Business,Branch internet,S. Patel,Aug 2028,19k,,2026-01-21,,,,,acct@comcastbusin.example
+TCH Payments Company,,,Evergreen,TBD,,"Mar 9, 2026",X,TRUE,,dup? entered by branch ops,acct@theclearingh.example
+Paychex,401k admin,T. Nakamura,"Jul 5, 2028","$144,500",,6/3/2026,,,FALSE,,acct@paychex.example
+Zoom,Video meetings,A. Romano,4/10/2028,"$42,500.00",,45909,FALSE,FALSE,,,
+Cobalt Lane Finance,Consumer installment lending program,K. Brennan,2028-04-02,$437K,Oct 2025,Sep 2024,Y,,,,
+Amazon Web Services,Hosting,,5/16/29,$111K,2026-01-26,2026-04-07,N,TRUE,No,,csm@amazonwebser.example
+Mercury Courier,Inter-branch courier,R. Feld,"Jan 14, 2029",$48K,,6/14/26,n,,,,
+Snowflake,Data platform,K. Brennan,"May 15, 2027",27k,2025-11-20,8/25/2024,y,,,,
+Transworld Systems,Early-stage collections calls,S. Patel,"May 10, 2027","$116,000",5/30/2026,1/16/2024,FALSE,Y,,,
+Harbor Rails,Cross-border payouts,A. Romano,2027-05-25,"$1,315,500",2025-11-15,3/25/25,y,Yes,X,,support@harborrails.example
+Lumen Technologies,MPLS circuits,A. Romano,"May 15, 2028",TBD,9/2/25,11/11/2024,No,,,,support@lumentechnol.example
+Diebold Nixdorf,Teller cash recyclers,,5/11/29,"$228,500.00",Jun 2025,"Feb 1, 2026",FALSE,Y,TRUE,,
+Finastra,Loan origination system for commercial lending,S. Patel,2026-10-21,TBD,2025-05-22,12/5/2023,FALSE,,y,,
+Loomis,Cash in transit,M. Reyes,"Oct 12, 2028",$69K,12/8/26,,,,,,csm@loomis.example
+KnowBe4,Phishing training,R. Feld,47353,419500,"Sep 23, 2025",2025-05-02,n,,,owner left bank,
+Microsoft,Microsoft 365 licenses,T. Nakamura,Jan 2028,90k,,3/22/25,No,N,N,,
+Moody's Analytics,Credit risk models,R. Feld,Jan 2028,$40K,,,n,y,,,acct@moodysanalyt.example
+Allied Universal,Security guards (branches),L. Haddad,2029-04-07,"$30,500",3/11/2026,2026-09-02,FALSE,No,N,,acct@allieduniver.example
+Hummingbird,SAR filing case tool,M. Reyes,2026-01-16,113000,2024-07-25,45496,N,,FALSE,,acct@hummingbird.example
+Okta Inc,SSO for staff,,3/8/2027,"$242,500.00",,2/10/25,n,,,dup? entered by branch ops,support@okta.example
+"Jack Henry and Associates, Inc.",Core banking platform (SilverLake),,Aug 2027,"$592,500",12/13/2025,45923,y,X,No,dup? entered by branch ops,acct@jackhenryass.example
+Zendesk,Customer support ticketing,R. Feld,,"$39,500",45892,8/1/2026,No,,,moved from old system,
+LexisNexis Risk Solutions,Bridger / OFAC,S. Patel,Apr 2028,285000,7/12/2025,Nov 2024,n,X,FALSE,,
+Glia,"Digital customer service (chat, video)",R. Feld,10/22/2026,486000,Jun 2025,2024-02-26,n,,Y,,
+Plante Moran,IT audit,J. Lindqvist,11/1/27,"$112,500.00",,"Jul 13, 2026",,No,No,,support@plantemoran.example
+"Kasasa, Inc.",Rewards checking program,A. Romano,7/25/28,23000,,5/8/2025,X,,,,
+Hearsay Systems,Compliant social posting for bankers,R. Feld,"Jan 11, 2029",,46239,2026-09-09,,n,X,,
+Synctera,Program manager middleware,M. Reyes,2028-04-24,"$1,258,000.00",2024-08-27,7/2/2024,Y,,,,acct@synctera.example
+Workiva,SEC / call report filing,K. Brennan,"Apr 10, 2027",36k,,Sep 2024,FALSE,N,,,
+Cisco Meraki,Branch Wi-Fi and SD-WAN,C. Ortiz,2027-12-30,121500,,2024-04-25,N,,,renewal in negotiation,
+Mower,Brand agency,M. Reyes,45913,$151K,,11/2/26,N,FALSE,TRUE,,billing@mower.example
+Verafin,BSA/AML monitoring,A. Romano,2029-08-08,"$382,000.00",2024-10-31,Jul 2026,FALSE,Y,n,,
+Temenos,see contract,K. Brennan,1/23/26,"$48,500.00",,"Nov 15, 2026",N,n,,,
+Otis,Elevator maintenance,,3/26/2029,"$14,500",,1/1/26,N,N,FALSE,,
+Slack,Internal chat,S. Patel,"Mar 19, 2028","$133,500",,45444,FALSE,n,,,acct@slack.example
+Marqeta,Issuer processor,S. Patel,"Feb 25, 2028",385000,11/8/2026,"Jan 6, 2026",TRUE,y,Y,,
+Google Cloud,Data warehouse hosting (BigQuery),A. Romano,Oct 2028,363500,,46316,n,TRUE,,owner left bank,
+Poland Spring,Water service,,8/9/2027,"$47,000.00",,,N,N,n,,
+Wolf & Company,External audit,C. Ortiz,2029-07-25,"$98,000.00",,10/15/2026,n,n,,,support@wolfcompany.example
+Finxact,Next-gen core pilot,D. Okafor,2026-08-09,"$1,050,500",11/9/24,Jun 2024,Y,,,,acct@finxact.example
+salesforce.com,CRM,,1/1/29,81000,,"Jul 2, 2026",No,,,dup? entered by branch ops,
+Wolf & Co PC,,T. Nakamura,2029-07-25,"$98,000.00",,10/15/2026,n,n,,dup? entered by branch ops,support@wolfcompany.example
+Bloomberg,Terminal,A. Romano,,varies,,"Sep 6, 2024",FALSE,TRUE,,moved from old system,
+Chubb,D&O and cyber policy,K. Brennan,8/24/27,52k,7/12/26,46319,No,No,,,
+Qualtrics,Customer surveys,R. Feld,see notes,"$142,500.00",,2024-04-27,,,,,
+Jack Henry & Associates,Core banking platform (SilverLake),A. Romano,Aug 2027,"$592,500",12/13/2025,45247,y,X,No,,acct@jackhenryass.example
+Black Knight,Mortgage servicing system,R. Feld,2027-04-08,180000,12/15/2026,7/13/25,No,y,,,
+Alloy,Identity verification and onboarding decisioning,S. Patel,3/31/29,100k,"Mar 17, 2025",7/10/26,FALSE,,N,,
+Federal Reserve Bank of New York,FedLine services,M. Reyes,"Apr 24, 2028",1392k,6/21/25,"Dec 10, 2023",Y,Yes,,,
+Guidehouse,Lookback review support,M. Reyes,8/11/28,"$148,000",,45928,No,,No,,
+CrowdStrike,Endpoint detection and response,,11/26/2027,"$219,500.00",Nov 2025,"Oct 22, 2025",n,Yes,,,csm@crowdstrike.example
+CROWDSTRIKE ,Endpoint detection and response,,11/26/2027,"$219,500.00",Nov 2025,"Oct 22, 2025",n,Yes,,,csm@crowdstrike.example
+Velocity Portfolio Group,Charged-off consumer debt recovery,L. Haddad,Oct 2027,122k,7/13/2026,2024-04-05,X,,X,,
+Socure,IDV,S. Patel,Feb 2027,"$347,500.00",45927,2026-05-12,,X,,,
+FIS,Wire transfer platform,K. Brennan,Apr 2027,$832K,,"Sep 1, 2025",y,Yes,,,acct@fis.example
+Ncontracts,Legacy vendor management system,M. Reyes,Oct 2027,137000,,2026-09-25,,FALSE,FALSE,,csm@ncontracts.example
+Alkami Technology,Annual renewal - platform,K. Brennan,12/27/26,302k,,2024-03-14,y,Yes,X,,
+The Clearing House,RTP network participation,M. Reyes,Evergreen,TBD,8/16/25,"Mar 9, 2026",X,TRUE,,,acct@theclearingh.example

@@ -1,6 +1,6 @@
 // Checks the kit's output on the sample against samples/truth.json (what was seeded),
 // once with code only and once with the recorded Claude answers. Writes data/score.json.
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { run } from "../src/pipeline.js";
 import { normName } from "../src/normalize.js";
 
@@ -54,6 +54,7 @@ function score(useClaude) {
 }
 
 const out = { as_of: truth.as_of, seeded: truth.seeded, code_only: score(false), with_claude: recorded ? score(true) : null };
+mkdirSync("data", { recursive: true });
 writeFileSync("data/score.json", JSON.stringify(out, null, 1) + "\n");
 const show = s => s && console.log(`${s.setup}: dupes ${s.duplicate_rows_resolved}/${s.duplicate_rows_seeded} (false merges ${s.false_merges}), shadows ${s.shadow_vendors_found}/${s.shadow_vendors_seeded} (false ${s.false_shadows}), categories ${s.categories_right}/${s.categories_total} (unclassified ${s.unclassified}), headers ${s.headers_mapped}, review ${s.review_queue}, retire ${s.retire_found}/${s.retire_seeded}`);
 show(out.code_only); show(out.with_claude);
