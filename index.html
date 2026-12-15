@@ -228,7 +228,7 @@
 <aside class="side" aria-label="About this build">
   <nav aria-label="On this page"><a href="#why">Why start with the vendor list</a><a href="#flow">From two files to one inventory</a><a href="#claude">What Claude decided</a><a href="#check">Checked against the sample</a></nav>
   <div><h3>Data</h3><p>Both sample files are synthetic. Vendor names are real companies used for realism; every relationship, owner, date, amount and document status is invented, and the fintech partner programs are fictional. Files you load stay in your browser.</p></div>
-  <div><h3>Tier rules</h3><p>Code assigns every tier, following the 2023 Interagency Guidance on Third-Party Relationships: category sets a floor, customer data plus customer contact makes a vendor critical, spend can raise it, and a critical flag in the old file is never dropped silently.</p></div>
+  <div><h3>Tier rules</h3><p>Code assigns every tier, following my reading of the 2023 Interagency Guidance on Third-Party Relationships (which sets no tiers itself): category sets a floor, customer data or customer contact raises a vendor to high, an unknown service is held at high, spend can raise it, and a critical flag in the old file is never dropped silently.</p></div>
   <div><h3>Run it yourself</h3><p>Node 20 or later; the kit has no dependencies.</p><pre>node cli.js --inventory inv.csv \
   --ap ap.csv --out out</pre></div>
   <div><a class="pill" href="https://github.com/pg2342-hub/vendor-onboarding-kit">Code on GitHub</a></div>
@@ -294,7 +294,7 @@ function renderTab() {
     $("tierf").innerHTML = `<div class="seg tierf" role="radiogroup" aria-label="Filter by tier">${["all", ...TIERS].map(x => `<button type="button" role="radio" aria-checked="${state.tier === x}" data-x="${x}">${x === "all" ? "All" : TIER_LABEL[x]}&nbsp; <span>${x === "all" ? r.vendors.length : r.summary.tiers[x]}</span></button>`).join("")}</div>`;
     seg($("tierf").firstChild, "x", x => { state.tier = x; renderTab(); });
     const rows = r.vendors.filter(v => state.tier === "all" || v.tier === state.tier);
-    html = `<table><thead><tr><th>Vendor</th><th>Tier</th><th>Service</th><th>Owner</th><th>Spend</th><th>Next review</th></tr></thead><tbody>${rows.map(v => `<tr><td><b>${esc(v.vendor_name)}</b>${v.aliases.length ? `<div class="sub">also ${esc(v.aliases.join(", "))}</div>` : ""}${v.source === "ap_only" ? `<div class="sub">from AP only</div>` : ""}</td><td>${tierChip(v.tier)}<div class="sub">${esc(v.tier_reasons[v.tier_reasons.length - 1] || "")}</div></td><td>${v.category ? esc(CATEGORIES[v.category].label) : "<i>unknown</i>"}${v.category_how === "claude" ? `<div class="sub">Claude: ${esc(v.category_reason)}</div>` : ""}</td><td>${esc(v.owner || "none")}</td><td class="n">${money(Math.max(v.annual_spend || 0, v.paid_12m || 0))}</td><td class="n">${esc(v.next_review_due)}</td></tr>`).join("")}</tbody></table>`;
+    html = `<table><thead><tr><th>Vendor</th><th>Tier</th><th>Service</th><th>Owner</th><th>Spend</th><th>Next review</th></tr></thead><tbody>${rows.map(v => `<tr><td><b>${esc(v.vendor_name)}</b>${v.aliases.length ? `<div class="sub">also ${esc(v.aliases.join(", "))}</div>` : ""}${v.source === "ap_only" ? `<div class="sub">from AP only</div>` : ""}</td><td>${tierChip(v.tier)}<div class="sub">${esc(v.tier_reason || "")}</div></td><td>${v.category ? esc(CATEGORIES[v.category].label) : "<i>unknown</i>"}${v.category_how === "claude" ? `<div class="sub">Claude: ${esc(v.category_reason)}</div>` : ""}</td><td>${esc(v.owner || "none")}</td><td class="n">${money(Math.max(v.annual_spend || 0, v.paid_12m || 0))}</td><td class="n">${esc(v.next_review_due)}</td></tr>`).join("")}</tbody></table>`;
   } else if (t === "blockers") {
     const g = r.gaps.filter(x => x.severity !== "note");
     html = `<table><thead><tr><th>Vendor</th><th>Tier</th><th>Severity</th><th>Gap</th></tr></thead><tbody>${g.map(x => `<tr><td>${esc(x.vendor)}</td><td>${tierChip(x.tier)}</td><td><span class="sv ${x.severity}">${x.severity === "block" ? "BLOCKS GO-LIVE" : "FIX IN 30 DAYS"}</span></td><td>${esc(x.detail)}</td></tr>`).join("")}</tbody></table>`;
@@ -355,7 +355,7 @@ function renderFlow() {
   svg += `<text x="${x3}" y="18" class="lab">By tier</text>`;
   svg += `</svg>`;
   $("flowbox").innerHTML = svg;
-  $("flownote").textContent = `Bars are to scale. ${s.merges} merges removed ${dup} duplicate rows; ${s.shadow_vendors} vendors that are paid in AP but were never in the inventory were added (${money(s.shadow_paid)} paid in the last 12 months); ${s.small_payees} small low-risk payees were listed but not added.`;
+  $("flownote").textContent = `Bars are to scale. ${s.merges} merges removed ${dup} duplicate rows; ${s.shadow_vendors} vendors that are paid in AP but were never in the inventory were flagged and added (${money(s.shadow_paid)} paid in the last 12 months); ${s.small_payees} small low-risk payees were listed but not added.`;
 }
 
 function renderCmp() {
@@ -394,7 +394,9 @@ seg($("tabs"), "t", t => { state.tab = t; renderTab(); });
 seg($("ctabs"), "c", renderClaude);
 async function load(input, key) {
   const f = input.files[0]; if (!f) return;
-  state[key] = await f.text(); state[key + "Name"] = f.name; state.sample = false; compute();
+  state[key] = await f.text(); state[key + "Name"] = f.name;
+  if (key === "inv" && state.apName === "ap_vendor_master.csv") { state.ap = ""; state.apName = "no AP file loaded"; }
+  state.sample = false; compute();
 }
 $("u-inv").addEventListener("change", e => load(e.target, "inv"));
 $("u-ap").addEventListener("change", e => load(e.target, "ap"));

@@ -15,7 +15,7 @@ export const CATEGORIES = {
   collections:          { label: "Collections",                   base: "high",     npi: true,  customer: true  },
   print_mail:           { label: "Statement printing and mail",   base: "high",     npi: true,  customer: true  },
   atm_branch_tech:      { label: "ATM, check and branch tech",    base: "high",     npi: true,  customer: true  },
-  data_analytics:       { label: "Data and analytics",            base: "moderate", npi: true,  customer: false },
+  data_analytics:       { label: "Data and analytics",            base: "moderate", npi: false, customer: false },
   hr_payroll:           { label: "HR, payroll and benefits",      base: "moderate", npi: false, customer: false },
   software:             { label: "Business software",             base: "moderate", npi: false, customer: false },
   telecom_network:      { label: "Telecom and network",           base: "moderate", npi: false, customer: false },

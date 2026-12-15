@@ -58,8 +58,8 @@ function editRatio(a, b) {
 
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
 const pad = n => String(n).padStart(2, "0");
-const iso = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
 const lastDay = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+const iso = (y, m, d) => (m >= 1 && m <= 12 && d >= 1 && d <= lastDay(y, m)) ? `${y}-${pad(m)}-${pad(d)}` : null;
 
 // Returns { value: "YYYY-MM-DD" | null, note } so the caller can tell blank from unreadable.
 export function parseDate(raw) {
@@ -67,13 +67,15 @@ export function parseDate(raw) {
   if (!s) return { value: null, note: "blank" };
   if (/^(n\/?a|none|tbd|unknown|-+|see notes?|pending|evergreen|auto[- ]?renew(al)?)$/i.test(s)) return { value: null, note: s.toLowerCase() };
   let m;
-  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return { value: iso(+m[1], +m[2], +m[3]), note: "" };
+  const ok = (value, note = "") => value ? { value, note } : { value: null, note: "unreadable: " + s };
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return ok(iso(+m[1], +m[2], +m[3]));
   if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/))) {
     let y = +m[3]; if (y < 100) y += 2000;
-    return { value: iso(y, +m[1], +m[2]), note: "" };
+    if (+m[1] > 12 && +m[2] <= 12) return ok(iso(y, +m[2], +m[1]), "day first");
+    return ok(iso(y, +m[1], +m[2]));
   }
   if ((m = s.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})$/)) && MONTHS[m[1].slice(0, 3).toLowerCase()])
-    return { value: iso(+m[3], MONTHS[m[1].slice(0, 3).toLowerCase()], +m[2]), note: "" };
+    return ok(iso(+m[3], MONTHS[m[1].slice(0, 3).toLowerCase()], +m[2]));
   if ((m = s.match(/^([A-Za-z]{3,9})\.?\s+(\d{4})$/)) && MONTHS[m[1].slice(0, 3).toLowerCase()]) {
     const mo = MONTHS[m[1].slice(0, 3).toLowerCase()];
     return { value: iso(+m[2], mo, lastDay(+m[2], mo)), note: "month only, used month end" };
