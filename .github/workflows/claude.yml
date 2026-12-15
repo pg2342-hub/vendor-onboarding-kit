@@ -1,0 +1,30 @@
+name: record Claude answers
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "How many independent runs to record"
+        default: "3"
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Ask Claude the open questions on the sample files
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/claude_assist.mjs --runs ${{ inputs.runs }}
+      - run: node scripts/score.mjs
+      - name: Commit the recorded answers
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add data/
+          git commit -m "Record Claude answers for the sample (${{ inputs.runs }} runs)" || echo "nothing to commit"
+          git push

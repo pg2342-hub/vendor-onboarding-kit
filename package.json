@@ -1,0 +1,20 @@
+{
+  "name": "vendor-onboarding-kit",
+  "version": "1.0.0",
+  "description": "Turns a bank's messy vendor inventory export into a clean, risk-tiered import file, config, gap list and go-live checklist.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "vendor-onboarding-kit": "cli.js" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "sample": "node scripts/make_sample.mjs",
+    "assist": "node scripts/claude_assist.mjs",
+    "score": "node scripts/score.mjs",
+    "demo": "node scripts/build_demo.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "zod": "latest"
+  }
+}

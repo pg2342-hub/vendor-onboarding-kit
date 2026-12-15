@@ -1,0 +1,21 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Rebuild the sample and check it matches the committed files
+        run: |
+          node scripts/make_sample.mjs
+          git diff --exit-code samples/
+      - name: Score the kit on the sample
+        run: node scripts/score.mjs
+      - name: Run the CLI end to end
+        run: node cli.js --inventory samples/vendor_inventory.csv --ap samples/ap_vendor_master.csv --as-of 2026-12-15 --out out

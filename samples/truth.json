@@ -1,0 +1,1731 @@
+{
+  "as_of": "2026-12-15",
+  "vendors": [
+    {
+      "name": "Jack Henry & Associates",
+      "category": "core_processing",
+      "inventory_rows": [
+        129,
+        104
+      ],
+      "names": [
+        "Jack Henry & Associates",
+        "Jack Henry and Associates, Inc."
+      ],
+      "ap_names": [
+        "JHA"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Fiserv",
+      "category": "card_processing",
+      "inventory_rows": [
+        9
+      ],
+      "names": [
+        "Fiserv"
+      ],
+      "ap_names": [
+        "FISERV INC"
+      ],
+      "retire": false
+    },
+    {
+      "name": "FIS",
+      "category": "payments",
+      "inventory_rows": [
+        138
+      ],
+      "names": [
+        "FIS"
+      ],
+      "ap_names": [
+        "FIS"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Q2 Software",
+      "category": "digital_banking",
+      "inventory_rows": [
+        82
+      ],
+      "names": [
+        "Q2 Software"
+      ],
+      "ap_names": [
+        "Q2"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Alkami Technology",
+      "category": "digital_banking",
+      "inventory_rows": [
+        140
+      ],
+      "names": [
+        "Alkami Technology"
+      ],
+      "ap_names": [
+        "ALKAMI TECHNOLOGY"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Finastra",
+      "category": "lending",
+      "inventory_rows": [
+        96
+      ],
+      "names": [
+        "Finastra"
+      ],
+      "ap_names": [
+        "FINASTRA USA CORP"
+      ],
+      "retire": false
+    },
+    {
+      "name": "nCino",
+      "category": "lending",
+      "inventory_rows": [
+        30,
+        12
+      ],
+      "names": [
+        "nCino",
+        "nCino Inc"
+      ],
+      "ap_names": [
+        "nCino",
+        "nCino"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Temenos",
+      "category": "software",
+      "inventory_rows": [
+        116
+      ],
+      "names": [
+        "Temenos"
+      ],
+      "ap_names": [],
+      "retire": true
+    },
+    {
+      "name": "Visa",
+      "category": "card_processing",
+      "inventory_rows": [
+        3,
+        54
+      ],
+      "names": [
+        "Visa",
+        "Visa U.S.A. Inc."
+      ],
+      "ap_names": [
+        "VISA"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Mastercard",
+      "category": "card_processing",
+      "inventory_rows": [
+        22
+      ],
+      "names": [
+        "Mastercard"
+      ],
+      "ap_names": [
+        "MASTERCARD INTERNATIONAL"
+      ],
+      "retire": false
+    },
+    {
+      "name": "The Clearing House",
+      "category": "payments",
+      "inventory_rows": [
+        141,
+        85
+      ],
+      "names": [
+        "The Clearing House",
+        "TCH Payments Company"
+      ],
+      "ap_names": [
+        "The Clearing House"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Federal Reserve Bank of New York",
+      "category": "payments",
+      "inventory_rows": [
+        132
+      ],
+      "names": [
+        "Federal Reserve Bank of New York"
+      ],
+      "ap_names": [
+        "FRB NEW YORK"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Alloy",
+      "category": "kyc_aml_fraud",
+      "inventory_rows": [
+        131
+      ],
+      "names": [
+        "Alloy"
+      ],
+      "ap_names": [
+        "ALLOY"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Socure",
+      "category": "kyc_aml_fraud",
+      "inventory_rows": [
+        137
+      ],
+      "names": [
+        "Socure"
+      ],
+      "ap_names": [
+        "Socure"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Unit21",
+      "category": "kyc_aml_fraud",
+      "inventory_rows": [
+        76
+      ],
+      "names": [
+        "Unit21"
+      ],
+      "ap_names": [
+        "Unit21"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Verafin",
+      "category": "kyc_aml_fraud",
+      "inventory_rows": [
+        115,
+        27
+      ],
+      "names": [
+        "Verafin",
+        "Nasdaq Verafin"
+      ],
+      "ap_names": [
+        "VERAFIN"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Hummingbird",
+      "category": "kyc_aml_fraud",
+      "inventory_rows": [
+        102
+      ],
+      "names": [
+        "Hummingbird"
+      ],
+      "ap_names": [],
+      "retire": true
+    },
+    {
+      "name": "ComplyAdvantage",
+      "category": "kyc_aml_fraud",
+      "inventory_rows": [
+        51,
+        24
+      ],
+      "names": [
+        "ComplyAdvantage",
+        "ComplyAdvantage, Inc."
+      ],
+      "ap_names": [
+        "ComplyAdvantage"
+      ],
+      "retire": false
+    },
+    {
+      "name": "LexisNexis Risk Solutions",
+      "category": "kyc_aml_fraud",
+      "inventory_rows": [
+        106
+      ],
+      "names": [
+        "LexisNexis Risk Solutions"
+      ],
+      "ap_names": [
+        "LEXISNEXIS RISK"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Amazon Web Services",
+      "category": "cloud_hosting",
+      "inventory_rows": [
+        89
+      ],
+      "names": [
+        "Amazon Web Services"
+      ],
+      "ap_names": [
+        "AWS"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Microsoft",
+      "category": "software",
+      "inventory_rows": [
+        99,
+        69
+      ],
+      "names": [
+        "Microsoft",
+        "Microsoft Corporation"
+      ],
+      "ap_names": [
+        "MICROSOFT CORP"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Google Cloud",
+      "category": "cloud_hosting",
+      "inventory_rows": [
+        120
+      ],
+      "names": [
+        "Google Cloud"
+      ],
+      "ap_names": [
+        "GOOGLE CLOUD"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Snowflake",
+      "category": "data_analytics",
+      "inventory_rows": [
+        91
+      ],
+      "names": [
+        "Snowflake"
+      ],
+      "ap_names": [
+        "SNOWFLAKE"
+      ],
+      "retire": false
+    },
+    {
+      "name": "CrowdStrike",
+      "category": "cybersecurity",
+      "inventory_rows": [
+        134,
+        135
+      ],
+      "names": [
+        "CrowdStrike",
+        "CROWDSTRIKE "
+      ],
+      "ap_names": [
+        "CROWDSTRIKE INC"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Arctic Wolf",
+      "category": "cybersecurity",
+      "inventory_rows": [
+        23,
+        73
+      ],
+      "names": [
+        "Arctic Wolf",
+        "Arctic Wolf Networks"
+      ],
+      "ap_names": [
+        "Arctic Wolf"
+      ],
+      "retire": false
+    },
+    {
+      "name": "KnowBe4",
+      "category": "cybersecurity",
+      "inventory_rows": [
+        98
+      ],
+      "names": [
+        "KnowBe4"
+      ],
+      "ap_names": [
+        "KNOWBE4"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Palo Alto Networks",
+      "category": "cybersecurity",
+      "inventory_rows": [
+        28
+      ],
+      "names": [
+        "Palo Alto Networks"
+      ],
+      "ap_names": [
+        "PALO ALTO NETWORKS"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Okta",
+      "category": "cybersecurity",
+      "inventory_rows": [
+        20,
+        103
+      ],
+      "names": [
+        "Okta",
+        "Okta Inc"
+      ],
+      "ap_names": [
+        "OKTA"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Rapid7",
+      "category": "cybersecurity",
+      "inventory_rows": [
+        32
+      ],
+      "names": [
+        "Rapid7"
+      ],
+      "ap_names": [
+        "Rapid7"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Coalfire",
+      "category": "cybersecurity",
+      "inventory_rows": [
+        26
+      ],
+      "names": [
+        "Coalfire"
+      ],
+      "ap_names": [
+        "COALFIRE"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Crowe",
+      "category": "professional_services",
+      "inventory_rows": [
+        29
+      ],
+      "names": [
+        "Crowe"
+      ],
+      "ap_names": [
+        "Crowe"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Wolf & Company",
+      "category": "professional_services",
+      "inventory_rows": [
+        122,
+        125
+      ],
+      "names": [
+        "Wolf & Company",
+        "Wolf & Co PC"
+      ],
+      "ap_names": [
+        "Wolf & Company"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Moritt Hock & Hamroff",
+      "category": "professional_services",
+      "inventory_rows": [
+        56
+      ],
+      "names": [
+        "Moritt Hock & Hamroff"
+      ],
+      "ap_names": [
+        "Moritt Hock & Hamroff",
+        "Moritt Hock & Hamroff"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Bryan Cave Leighton Paisner",
+      "category": "professional_services",
+      "inventory_rows": [
+        11
+      ],
+      "names": [
+        "Bryan Cave Leighton Paisner"
+      ],
+      "ap_names": [
+        "BCLP"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Guidehouse",
+      "category": "professional_services",
+      "inventory_rows": [
+        133
+      ],
+      "names": [
+        "Guidehouse"
+      ],
+      "ap_names": [
+        "Guidehouse",
+        "Guidehouse"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Treliant",
+      "category": "professional_services",
+      "inventory_rows": [
+        65
+      ],
+      "names": [
+        "Treliant"
+      ],
+      "ap_names": [
+        "TRELIANT"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Workday",
+      "category": "hr_payroll",
+      "inventory_rows": [
+        36
+      ],
+      "names": [
+        "Workday"
+      ],
+      "ap_names": [
+        "Workday",
+        "Workday"
+      ],
+      "retire": false
+    },
+    {
+      "name": "ADP",
+      "category": "hr_payroll",
+      "inventory_rows": [
+        50
+      ],
+      "names": [
+        "ADP"
+      ],
+      "ap_names": [
+        "AUTOMATIC DATA PROCESSING"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Gusto",
+      "category": "hr_payroll",
+      "inventory_rows": [
+        33
+      ],
+      "names": [
+        "Gusto"
+      ],
+      "ap_names": [],
+      "retire": true
+    },
+    {
+      "name": "Sterling Check",
+      "category": "hr_payroll",
+      "inventory_rows": [
+        57
+      ],
+      "names": [
+        "Sterling Check"
+      ],
+      "ap_names": [
+        "STERLING CHECK"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Paychex",
+      "category": "hr_payroll",
+      "inventory_rows": [
+        86
+      ],
+      "names": [
+        "Paychex"
+      ],
+      "ap_names": [
+        "PAYCHEX"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Salesforce",
+      "category": "software",
+      "inventory_rows": [
+        44,
+        124
+      ],
+      "names": [
+        "Salesforce",
+        "salesforce.com"
+      ],
+      "ap_names": [
+        "SALESFORCE INC"
+      ],
+      "retire": false
+    },
+    {
+      "name": "DocuSign",
+      "category": "software",
+      "inventory_rows": [
+        64
+      ],
+      "names": [
+        "DocuSign"
+      ],
+      "ap_names": [
+        "DocuSign"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Slack",
+      "category": "software",
+      "inventory_rows": [
+        118
+      ],
+      "names": [
+        "Slack"
+      ],
+      "ap_names": [
+        "Slack",
+        "Slack"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Atlassian",
+      "category": "software",
+      "inventory_rows": [
+        8
+      ],
+      "names": [
+        "Atlassian"
+      ],
+      "ap_names": [
+        "Atlassian"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Zoom",
+      "category": "software",
+      "inventory_rows": [
+        87
+      ],
+      "names": [
+        "Zoom"
+      ],
+      "ap_names": [
+        "Zoom"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Box",
+      "category": "software",
+      "inventory_rows": [
+        16
+      ],
+      "names": [
+        "Box"
+      ],
+      "ap_names": [
+        "Box"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Smartsheet",
+      "category": "software",
+      "inventory_rows": [
+        34
+      ],
+      "names": [
+        "Smartsheet"
+      ],
+      "ap_names": [
+        "Smartsheet"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Workiva",
+      "category": "software",
+      "inventory_rows": [
+        112
+      ],
+      "names": [
+        "Workiva"
+      ],
+      "ap_names": [
+        "Workiva"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Abrigo",
+      "category": "data_analytics",
+      "inventory_rows": [
+        60
+      ],
+      "names": [
+        "Abrigo"
+      ],
+      "ap_names": [
+        "ABRIGO"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Moody's Analytics",
+      "category": "data_analytics",
+      "inventory_rows": [
+        100
+      ],
+      "names": [
+        "Moody's Analytics"
+      ],
+      "ap_names": [
+        "MOODY'S ANALYTICS"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Plaid",
+      "category": "fintech_partner",
+      "inventory_rows": [
+        61
+      ],
+      "names": [
+        "Plaid"
+      ],
+      "ap_names": [
+        "PLAID"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Brightwell Cards",
+      "category": "fintech_partner",
+      "inventory_rows": [
+        79,
+        41
+      ],
+      "names": [
+        "Brightwell Cards",
+        "Brightwell Card Co"
+      ],
+      "ap_names": [
+        "BRIGHTWELL CARDS"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Larkspur Pay",
+      "category": "fintech_partner",
+      "inventory_rows": [
+        35,
+        67
+      ],
+      "names": [
+        "Larkspur Pay",
+        "Larkspur Payments"
+      ],
+      "ap_names": [
+        "Larkspur Pay"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Northpine Money",
+      "category": "fintech_partner",
+      "inventory_rows": [
+        81
+      ],
+      "names": [
+        "Northpine Money"
+      ],
+      "ap_names": [
+        "Northpine Money",
+        "Northpine Money"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Cobalt Lane Finance",
+      "category": "fintech_partner",
+      "inventory_rows": [
+        88
+      ],
+      "names": [
+        "Cobalt Lane Finance"
+      ],
+      "ap_names": [
+        "Cobalt Lane Finance"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Harbor Rails",
+      "category": "fintech_partner",
+      "inventory_rows": [
+        93
+      ],
+      "names": [
+        "Harbor Rails"
+      ],
+      "ap_names": [
+        "Harbor Rails",
+        "Harbor Rails"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Synctera",
+      "category": "fintech_partner",
+      "inventory_rows": [
+        111
+      ],
+      "names": [
+        "Synctera"
+      ],
+      "ap_names": [
+        "SYNCTERA"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Treasury Prime",
+      "category": "fintech_partner",
+      "inventory_rows": [
+        25
+      ],
+      "names": [
+        "Treasury Prime"
+      ],
+      "ap_names": [
+        "Treasury Prime"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Deluxe",
+      "category": "print_mail",
+      "inventory_rows": [
+        21
+      ],
+      "names": [
+        "Deluxe"
+      ],
+      "ap_names": [
+        "DELUXE CORP"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Harland Clarke",
+      "category": "print_mail",
+      "inventory_rows": [
+        39,
+        74
+      ],
+      "names": [
+        "Harland Clarke",
+        "Vericast"
+      ],
+      "ap_names": [
+        "Harland Clarke"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Broadridge",
+      "category": "print_mail",
+      "inventory_rows": [
+        78
+      ],
+      "names": [
+        "Broadridge"
+      ],
+      "ap_names": [
+        "BROADRIDGE"
+      ],
+      "retire": false
+    },
+    {
+      "name": "NCR Atleos",
+      "category": "atm_branch_tech",
+      "inventory_rows": [
+        62
+      ],
+      "names": [
+        "NCR Atleos"
+      ],
+      "ap_names": [
+        "NCR ATLEOS CORP"
+      ],
+      "retire": false
+    },
+    {
+      "name": "NCR Voyix",
+      "category": "digital_banking",
+      "inventory_rows": [
+        5
+      ],
+      "names": [
+        "NCR Voyix"
+      ],
+      "ap_names": [
+        "NCR VOYIX"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Diebold Nixdorf",
+      "category": "atm_branch_tech",
+      "inventory_rows": [
+        95
+      ],
+      "names": [
+        "Diebold Nixdorf"
+      ],
+      "ap_names": [
+        "DIEBOLD NIXDORF"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Brink's",
+      "category": "courier_armored",
+      "inventory_rows": [
+        66,
+        80
+      ],
+      "names": [
+        "Brink's",
+        "Brinks Company"
+      ],
+      "ap_names": [
+        "BRINKS INC"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Loomis",
+      "category": "courier_armored",
+      "inventory_rows": [
+        97
+      ],
+      "names": [
+        "Loomis"
+      ],
+      "ap_names": [
+        "LOOMIS"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Verizon",
+      "category": "telecom_network",
+      "inventory_rows": [
+        18,
+        40
+      ],
+      "names": [
+        "Verizon",
+        "Verizon Business"
+      ],
+      "ap_names": [
+        "VERIZON WIRELESS",
+        "Verizon"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Lumen Technologies",
+      "category": "telecom_network",
+      "inventory_rows": [
+        94,
+        58
+      ],
+      "names": [
+        "Lumen Technologies",
+        "Lumen"
+      ],
+      "ap_names": [
+        "Lumen Technologies"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Comcast Business",
+      "category": "telecom_network",
+      "inventory_rows": [
+        84
+      ],
+      "names": [
+        "Comcast Business"
+      ],
+      "ap_names": [
+        "Comcast Business"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Cisco Meraki",
+      "category": "telecom_network",
+      "inventory_rows": [
+        113
+      ],
+      "names": [
+        "Cisco Meraki"
+      ],
+      "ap_names": [
+        "Cisco Meraki"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Iron Mountain",
+      "category": "office_supplies",
+      "inventory_rows": [
+        49
+      ],
+      "names": [
+        "Iron Mountain"
+      ],
+      "ap_names": [
+        "IRON MOUNTAIN INC"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Staples",
+      "category": "office_supplies",
+      "inventory_rows": [
+        59
+      ],
+      "names": [
+        "Staples"
+      ],
+      "ap_names": [
+        "Staples"
+      ],
+      "retire": false
+    },
+    {
+      "name": "W.B. Mason",
+      "category": "office_supplies",
+      "inventory_rows": [
+        2
+      ],
+      "names": [
+        "W.B. Mason"
+      ],
+      "ap_names": [
+        "W.B. MASON"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Poland Spring",
+      "category": "office_supplies",
+      "inventory_rows": [
+        121,
+        15
+      ],
+      "names": [
+        "Poland Spring",
+        "ReadyRefresh"
+      ],
+      "ap_names": [
+        "POLAND SPRING"
+      ],
+      "retire": false
+    },
+    {
+      "name": "ABM Industries",
+      "category": "facilities",
+      "inventory_rows": [
+        47
+      ],
+      "names": [
+        "ABM Industries"
+      ],
+      "ap_names": [
+        "ABM"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Cushman & Wakefield",
+      "category": "facilities",
+      "inventory_rows": [
+        52
+      ],
+      "names": [
+        "Cushman & Wakefield"
+      ],
+      "ap_names": [
+        "Cushman & Wakefield"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Allied Universal",
+      "category": "facilities",
+      "inventory_rows": [
+        101
+      ],
+      "names": [
+        "Allied Universal"
+      ],
+      "ap_names": [
+        "Allied Universal"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Otis",
+      "category": "facilities",
+      "inventory_rows": [
+        117,
+        45
+      ],
+      "names": [
+        "Otis",
+        "Otis Elevator Co"
+      ],
+      "ap_names": [
+        "OTIS"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Chubb",
+      "category": "insurance",
+      "inventory_rows": [
+        127
+      ],
+      "names": [
+        "Chubb"
+      ],
+      "ap_names": [
+        "Chubb"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Marsh McLennan Agency",
+      "category": "insurance",
+      "inventory_rows": [
+        53,
+        14
+      ],
+      "names": [
+        "Marsh McLennan Agency",
+        "MARSH MCLENNAN AGENCY "
+      ],
+      "ap_names": [
+        "Marsh McLennan Agency"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Travelers",
+      "category": "insurance",
+      "inventory_rows": [
+        48
+      ],
+      "names": [
+        "Travelers"
+      ],
+      "ap_names": [
+        "Travelers"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Hearsay Systems",
+      "category": "marketing",
+      "inventory_rows": [
+        110
+      ],
+      "names": [
+        "Hearsay Systems"
+      ],
+      "ap_names": [
+        "Hearsay Systems"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Mower",
+      "category": "marketing",
+      "inventory_rows": [
+        114
+      ],
+      "names": [
+        "Mower"
+      ],
+      "ap_names": [],
+      "retire": true
+    },
+    {
+      "name": "Klaviyo",
+      "category": "marketing",
+      "inventory_rows": [
+        4
+      ],
+      "names": [
+        "Klaviyo"
+      ],
+      "ap_names": [
+        "Klaviyo"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Qualtrics",
+      "category": "data_analytics",
+      "inventory_rows": [
+        128
+      ],
+      "names": [
+        "Qualtrics"
+      ],
+      "ap_names": [
+        "QUALTRICS"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Experian",
+      "category": "lending",
+      "inventory_rows": [
+        83
+      ],
+      "names": [
+        "Experian"
+      ],
+      "ap_names": [
+        "EXPERIAN INFORMATION SOLUTIONS"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Equifax",
+      "category": "lending",
+      "inventory_rows": [
+        77
+      ],
+      "names": [
+        "Equifax"
+      ],
+      "ap_names": [
+        "EQUIFAX"
+      ],
+      "retire": false
+    },
+    {
+      "name": "TransUnion",
+      "category": "kyc_aml_fraud",
+      "inventory_rows": [
+        46
+      ],
+      "names": [
+        "TransUnion"
+      ],
+      "ap_names": [
+        "TransUnion",
+        "TransUnion"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Black Knight",
+      "category": "lending",
+      "inventory_rows": [
+        130,
+        10
+      ],
+      "names": [
+        "Black Knight",
+        "ICE Mortgage Technology"
+      ],
+      "ap_names": [
+        "BLACK KNIGHT"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Velocity Portfolio Group",
+      "category": "collections",
+      "inventory_rows": [
+        136
+      ],
+      "names": [
+        "Velocity Portfolio Group"
+      ],
+      "ap_names": [
+        "VELOCITY PORTFOLIO GROUP"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Transworld Systems",
+      "category": "collections",
+      "inventory_rows": [
+        92
+      ],
+      "names": [
+        "Transworld Systems"
+      ],
+      "ap_names": [
+        "TSI"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Ncontracts",
+      "category": "software",
+      "inventory_rows": [
+        139
+      ],
+      "names": [
+        "Ncontracts"
+      ],
+      "ap_names": [
+        "Ncontracts"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Bloomberg",
+      "category": "data_analytics",
+      "inventory_rows": [
+        126,
+        38
+      ],
+      "names": [
+        "Bloomberg",
+        "Bloomberg Finance LP"
+      ],
+      "ap_names": [
+        "Bloomberg"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Kasasa",
+      "category": "marketing",
+      "inventory_rows": [
+        42,
+        109
+      ],
+      "names": [
+        "Kasasa",
+        "Kasasa, Inc."
+      ],
+      "ap_names": [
+        "KASASA"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Zelle (Early Warning Services)",
+      "category": "payments",
+      "inventory_rows": [
+        55,
+        7
+      ],
+      "names": [
+        "Zelle (Early Warning Services)",
+        "Early Warning Services"
+      ],
+      "ap_names": [
+        "Zelle (Early Warning Services)"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Bottomline Technologies",
+      "category": "payments",
+      "inventory_rows": [
+        70
+      ],
+      "names": [
+        "Bottomline Technologies"
+      ],
+      "ap_names": [
+        "Bottomline Technologies"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Finxact",
+      "category": "core_processing",
+      "inventory_rows": [
+        123,
+        19
+      ],
+      "names": [
+        "Finxact",
+        "Finxact, Inc."
+      ],
+      "ap_names": [],
+      "retire": true
+    },
+    {
+      "name": "Galileo Financial Technologies",
+      "category": "card_processing",
+      "inventory_rows": [
+        68,
+        17
+      ],
+      "names": [
+        "Galileo Financial Technologies",
+        "Galileo"
+      ],
+      "ap_names": [
+        "Galileo Financial Technologies"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Marqeta",
+      "category": "card_processing",
+      "inventory_rows": [
+        119
+      ],
+      "names": [
+        "Marqeta"
+      ],
+      "ap_names": [
+        "Marqeta"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Lithic",
+      "category": "card_processing",
+      "inventory_rows": [
+        43
+      ],
+      "names": [
+        "Lithic"
+      ],
+      "ap_names": [
+        "Lithic"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Mercury Courier",
+      "category": "courier_armored",
+      "inventory_rows": [
+        90
+      ],
+      "names": [
+        "Mercury Courier"
+      ],
+      "ap_names": [
+        "MERCURY COURIER"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Cintas",
+      "category": "facilities",
+      "inventory_rows": [
+        37
+      ],
+      "names": [
+        "Cintas"
+      ],
+      "ap_names": [
+        "CINTAS",
+        "Cintas"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Dropbox Sign",
+      "category": "software",
+      "inventory_rows": [
+        6
+      ],
+      "names": [
+        "Dropbox Sign"
+      ],
+      "ap_names": [],
+      "retire": true
+    },
+    {
+      "name": "Zendesk",
+      "category": "software",
+      "inventory_rows": [
+        105
+      ],
+      "names": [
+        "Zendesk"
+      ],
+      "ap_names": [
+        "ZENDESK"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Five9",
+      "category": "telecom_network",
+      "inventory_rows": [
+        63
+      ],
+      "names": [
+        "Five9"
+      ],
+      "ap_names": [
+        "Five9"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Kore.ai",
+      "category": "digital_banking",
+      "inventory_rows": [
+        31
+      ],
+      "names": [
+        "Kore.ai"
+      ],
+      "ap_names": [
+        "Kore.ai"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Glia",
+      "category": "digital_banking",
+      "inventory_rows": [
+        107,
+        72
+      ],
+      "names": [
+        "Glia",
+        "GLIA "
+      ],
+      "ap_names": [
+        "GLIA"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Teslar Software",
+      "category": "lending",
+      "inventory_rows": [
+        13
+      ],
+      "names": [
+        "Teslar Software"
+      ],
+      "ap_names": [
+        "Teslar Software"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Baker Hill",
+      "category": "lending",
+      "inventory_rows": [
+        71
+      ],
+      "names": [
+        "Baker Hill"
+      ],
+      "ap_names": [
+        "BAKER HILL"
+      ],
+      "retire": false
+    },
+    {
+      "name": "Plante Moran",
+      "category": "professional_services",
+      "inventory_rows": [
+        108
+      ],
+      "names": [
+        "Plante Moran"
+      ],
+      "ap_names": [
+        "Plante Moran"
+      ],
+      "retire": false
+    },
+    {
+      "name": "S&P Global",
+      "category": "data_analytics",
+      "inventory_rows": [
+        75
+      ],
+      "names": [
+        "S&P Global"
+      ],
+      "ap_names": [
+        "S&P Global",
+        "S&P Global"
+      ],
+      "retire": false
+    }
+  ],
+  "shadows": [
+    {
+      "name": "Twilio",
+      "category": "telecom_network",
+      "paid": 61000,
+      "ap_name": "TWILIO INC"
+    },
+    {
+      "name": "Sardine",
+      "category": "kyc_aml_fraud",
+      "paid": 84000,
+      "ap_name": "SARDINE INC"
+    },
+    {
+      "name": "Middesk",
+      "category": "kyc_aml_fraud",
+      "paid": 22000,
+      "ap_name": "Middesk"
+    },
+    {
+      "name": "MX Technologies",
+      "category": "digital_banking",
+      "paid": 140000,
+      "ap_name": "MX TECHNOLOGIES INC"
+    },
+    {
+      "name": "Fivetran",
+      "category": "data_analytics",
+      "paid": 38000,
+      "ap_name": "FIVETRAN INC"
+    },
+    {
+      "name": "Lob",
+      "category": "print_mail",
+      "paid": 27000,
+      "ap_name": "Lob"
+    },
+    {
+      "name": "Cloudflare",
+      "category": "cybersecurity",
+      "paid": 31000,
+      "ap_name": "Cloudflare"
+    },
+    {
+      "name": "Datadog",
+      "category": "software",
+      "paid": 44000,
+      "ap_name": "Datadog"
+    },
+    {
+      "name": "Ironclad",
+      "category": "software",
+      "paid": 26000,
+      "ap_name": "Ironclad"
+    },
+    {
+      "name": "Mailchimp",
+      "category": "marketing",
+      "paid": 6400,
+      "ap_name": "Mailchimp"
+    },
+    {
+      "name": "Calendly",
+      "category": "software",
+      "paid": 2100,
+      "ap_name": "Calendly"
+    },
+    {
+      "name": "Hootsuite",
+      "category": "marketing",
+      "paid": 9000,
+      "ap_name": "Hootsuite"
+    },
+    {
+      "name": "DoorDash",
+      "category": "office_supplies",
+      "paid": 3200,
+      "ap_name": "DoorDash"
+    },
+    {
+      "name": "Uber",
+      "category": "office_supplies",
+      "paid": 4100,
+      "ap_name": "UBER INC"
+    }
+  ],
+  "retire": [
+    "Temenos",
+    "Hummingbird",
+    "Gusto",
+    "Mower",
+    "Finxact",
+    "Dropbox Sign"
+  ],
+  "seeded": {
+    "inventory_rows": 140,
+    "unique_vendors": 112,
+    "duplicate_rows": 28,
+    "ap_rows": 131,
+    "shadow_vendors": 14,
+    "shadow_vendors_over_10k": 9,
+    "retire_candidates": 6
+  }
+}
